@@ -93,7 +93,7 @@ class GlassPanel extends StatelessWidget {
           width: AppGlassEffects.border,
         ),
       ),
-      child: child,
+      child: Material(type: MaterialType.transparency, child: child),
     );
     return ClipRRect(
       borderRadius: corners,

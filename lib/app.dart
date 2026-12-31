@@ -16,59 +16,34 @@ class Turnia extends ConsumerStatefulWidget {
 
 class _TurniaState extends ConsumerState<Turnia> {
   static const pages = [
-    ('/', 'Inicio', Icons.home_outlined, Icons.home_rounded, HomePage()),
-    (
-      '/calendario',
-      'Calendario',
-      Icons.calendar_month_outlined,
-      Icons.calendar_month,
-      CalendarPage(),
-    ),
-    (
-      '/turnos',
-      'Turnos',
-      Icons.event_note_outlined,
-      Icons.event_note,
-      ShiftsPage(),
-    ),
-    (
-      '/ingresos',
-      'Ingresos',
-      Icons.bar_chart_outlined,
-      Icons.bar_chart_rounded,
-      IncomePage(),
-    ),
-    (
-      '/ajustes',
-      'Ajustes',
-      Icons.settings_outlined,
-      Icons.settings,
-      SettingsPage(),
-    ),
+    HomePage(),
+    CalendarPage(),
+    ShiftsPage(),
+    IncomePage(),
+    SettingsPage(),
   ];
   final messenger = GlobalKey<ScaffoldMessengerState>();
   late final router = GoRouter(
     routes: [
       StatefulShellRoute.indexedStack(
         branches: [
-          for (final page in pages)
+          for (var i = 0; i < pages.length; i++)
             StatefulShellBranch(
-              routes: [GoRoute(path: page.$1, builder: (_, _) => page.$5)],
+              routes: [
+                GoRoute(
+                  path: FloatingBottomNavigation.items[i].$1,
+                  builder: (_, _) => pages[i],
+                ),
+              ],
             ),
         ],
-        builder: (context, state, nav) => Scaffold(
-          body: nav,
-          bottomNavigationBar: NavigationBar(
-            selectedIndex: nav.currentIndex,
-            onDestinationSelected: (i) => nav.goBranch(i),
-            destinations: [
-              for (final page in pages)
-                NavigationDestination(
-                  icon: Icon(page.$3),
-                  selectedIcon: Icon(page.$4, color: teal),
-                  label: page.$2,
-                ),
-            ],
+        builder: (context, state, nav) => AtmosphericBackground(
+          child: Scaffold(
+            body: nav,
+            bottomNavigationBar: FloatingBottomNavigation(
+              index: nav.currentIndex,
+              onSelect: (i) => nav.goBranch(i),
+            ),
           ),
         ),
       ),
@@ -96,7 +71,7 @@ class _TurniaState extends ConsumerState<Turnia> {
     super.initState();
     listener = AppLifecycleListener(
       onResume: () {
-        setState(() {});
+        ref.invalidate(nowProvider);
         refresh();
       },
     );

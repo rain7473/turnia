@@ -1,14 +1,28 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/controller.dart';
 import 'material.dart';
 import 'style.dart';
+import 'design/glass.dart';
+import 'design/tokens.dart';
+export 'components.dart';
+export 'calendar_grid.dart';
+export 'design/glass.dart';
+export 'design/tokens.dart';
 
 export 'package:flutter_riverpod/flutter_riverpod.dart';
 
 export '../core/controller.dart';
 export 'material.dart';
 export 'style.dart';
+
+final nowProvider = Provider<DateTime>((ref) {
+  final timer = Timer(const Duration(minutes: 1), ref.invalidateSelf);
+  ref.onDispose(timer.cancel);
+  return DateTime.now();
+});
 
 class Panel extends StatelessWidget {
   final Widget child;
@@ -20,13 +34,12 @@ class Panel extends StatelessWidget {
     super.key,
     this.onTap,
     this.padding = const EdgeInsets.all(16),
-    this.color = Colors.white,
+    this.color = AppColors.field,
   });
   @override
-  Widget build(BuildContext context) => Material(
-    color: color,
-    borderRadius: radius,
-    clipBehavior: Clip.antiAlias,
+  Widget build(BuildContext context) => GlassPanel(
+    grouped: true,
+    padding: EdgeInsets.zero,
     child: InkWell(
       onTap: onTap,
       child: Padding(padding: padding, child: child),
@@ -62,7 +75,7 @@ class Empty extends StatelessWidget {
   Widget build(BuildContext context) => Panel(
     Row(
       children: [
-        Icon(icon, color: teal, size: 28),
+        AppIcons.calendar.draw(color: teal, size: 24),
         const SizedBox(width: 14),
         Expanded(
           child: Text(
@@ -125,7 +138,7 @@ class MonthPicker extends StatelessWidget {
         onPressed: current == DateTime(1900)
             ? null
             : () => select(month(current, -1)),
-        icon: const Icon(Icons.chevron_left),
+        icon: AppIcons.left.draw(size: 18),
       ),
       Expanded(
         child: TextButton(
@@ -144,7 +157,7 @@ class MonthPicker extends StatelessWidget {
         onPressed: current == DateTime(2200, 12)
             ? null
             : () => select(month(current, 1)),
-        icon: const Icon(Icons.chevron_right),
+        icon: AppIcons.right.draw(size: 18),
       ),
     ],
   );
@@ -169,7 +182,7 @@ class _MonthDialogState extends State<_MonthDialog> {
           children: [
             IconButton(
               onPressed: year == 1900 ? null : () => setState(() => year--),
-              icon: const Icon(Icons.chevron_left),
+              icon: AppIcons.left.draw(size: 18),
             ),
             Expanded(
               child: Center(
@@ -185,7 +198,7 @@ class _MonthDialogState extends State<_MonthDialog> {
             ),
             IconButton(
               onPressed: year == 2200 ? null : () => setState(() => year++),
-              icon: const Icon(Icons.chevron_right),
+              icon: AppIcons.right.draw(size: 18),
             ),
           ],
         ),
@@ -303,7 +316,14 @@ class SlotEditor extends StatelessWidget {
   final Slot slot;
   final bool h24;
   final ValueChanged<Slot> changed;
-  const SlotEditor(this.slot, this.h24, this.changed, {super.key});
+  final bool showDuration;
+  const SlotEditor(
+    this.slot,
+    this.h24,
+    this.changed, {
+    super.key,
+    this.showDuration = true,
+  });
   @override
   Widget build(BuildContext context) {
     Widget field(bool first) {
@@ -320,11 +340,22 @@ class SlotEditor extends StatelessWidget {
             final v = t.hour * 60 + t.minute;
             changed(first ? Slot(v, slot.end) : Slot(slot.start, v));
           },
-          child: InputDecorator(
-            decoration: InputDecoration(
-              labelText: first ? 'Entrada' : 'Salida',
-            ),
-            child: Text(clock(n, h24)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(first ? 'Entrada' : 'Salida', style: AppTypography.caption),
+              small,
+              GlassPanel(
+                grouped: true,
+                radius: AppRadius.tile,
+                minHeight: 49,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 13,
+                ),
+                child: Text(clock(n, h24), style: AppTypography.body),
+              ),
+            ],
           ),
         ),
       );
@@ -334,11 +365,13 @@ class SlotEditor extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(children: [field(true), const SizedBox(width: 12), field(false)]),
-        small,
-        Text(
-          '${hours(slot.minutes)}${slot.overnight ? ' · Termina al día siguiente' : ''}',
-          style: label,
-        ),
+        if (showDuration) ...[
+          small,
+          Text(
+            '${hours(slot.minutes)}${slot.overnight ? ' · Termina al día siguiente' : ''}',
+            style: label,
+          ),
+        ],
       ],
     );
   }
