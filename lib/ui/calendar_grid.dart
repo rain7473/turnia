@@ -2,7 +2,7 @@ import 'package:table_calendar/table_calendar.dart';
 
 import 'shared.dart';
 
-class CalendarDayCell extends StatelessWidget {
+class CalendarDayCell extends ConsumerWidget {
   final DateTime day;
   final List<Shift> entries;
   final bool selected, strip;
@@ -14,10 +14,13 @@ class CalendarDayCell extends StatelessWidget {
     this.strip = false,
   });
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final off = ref.watch(controllerProvider).automation.offLabel(day);
     final active = entries.where((s) => s.active);
     final doubleDay = isDouble(active);
-    final tint = active.firstOrNull?.kind.tint ?? AppColors.off;
+    final tint =
+        active.firstOrNull?.kind.tint ??
+        (off != null ? AppColors.purple : AppColors.off);
     final fill = selected
         ? AppColors.primary
         : doubleDay && !strip
@@ -70,6 +73,12 @@ class CalendarDayCell extends StatelessWidget {
               ),
             ),
           ),
+          if (off != null)
+            const Positioned(
+              top: 2,
+              right: 2,
+              child: Dot(AppColors.vacationText, size: 4),
+            ),
           if (!strip &&
               !doubleDay &&
               active.map((e) => e.kind).toSet().length > 1)

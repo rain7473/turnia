@@ -271,10 +271,13 @@ class DayList extends ConsumerWidget {
   const DayList(this.day, {super.key, this.spacing = AppSpacing.sm});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final list = ref.watch(controllerProvider).onDay(day);
+    final a = ref.watch(controllerProvider);
+    final list = a.onDay(day);
+    final off = a.automation.offLabel(day);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (off != null) ...[StatusBadge(off, AppColors.off), small],
         if (list.isEmpty) const Empty('Sin jornadas para este día.'),
         for (final s in list) ...[
           if (s != list.first) SizedBox(height: spacing),

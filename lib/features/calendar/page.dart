@@ -29,7 +29,8 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
     final a = ref.watch(controllerProvider);
     final first = weekly ? monday(day) : month(day),
         last = weekly ? plus(monday(day), 7) : month(day, 1);
-    final shifts = a.shifts
+    final shifts = a
+        .between(first, last)
         .where((s) => !s.day.isBefore(first) && s.day.isBefore(last))
         .toList();
     final entries = a.onDay(day);

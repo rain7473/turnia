@@ -4,6 +4,9 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'app.dart';
+import 'features/automation/background.dart';
+export 'features/automation/background.dart' show automationBackground;
+import 'features/automation/page.dart';
 import 'data/database.dart';
 import 'features/notifications/android.dart';
 import 'ui/shared.dart';
@@ -19,13 +22,18 @@ Future<Widget> _openAgenda() async {
   final db = TurniaDb.file(File('${folder.path}/turnia.sqlite'));
   try {
     final initial = await db.load();
+    try {
+      await scheduleAutomation();
+    } on Exception {
+      /* Resume reconciliation remains available. */
+    }
     return ProviderScope(
       overrides: [
         controllerProvider.overrideWith(
           () => Controller(db, initial, AndroidAlerts()),
         ),
       ],
-      child: const Turnia(),
+      child: const _ConfiguredApp(),
     );
   } catch (_) {
     await db.close();
@@ -103,4 +111,23 @@ class _TurniaStartupState extends State<TurniaStartup> {
       );
     },
   );
+}
+
+class _ConfiguredApp extends ConsumerWidget {
+  const _ConfiguredApp();
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final a = ref.watch(controllerProvider);
+    final existing =
+        a.shifts.isNotEmpty || a.payments.isNotEmpty || a.plans.isNotEmpty;
+    if (a.automation.completed || existing) return const Turnia();
+    return MaterialApp(
+      theme: AppTheme.light,
+      debugShowCheckedModeBanner: false,
+      locale: const Locale('es', 'PA'),
+      supportedLocales: const [Locale('es', 'PA')],
+      localizationsDelegates: Turnia.delegates,
+      home: const SetupPage(first: true),
+    );
+  }
 }

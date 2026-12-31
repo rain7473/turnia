@@ -14,12 +14,15 @@ class HomePage extends ConsumerWidget {
     final a = ref.watch(controllerProvider);
     final now = ref.watch(nowProvider);
     final today = date(now), week = monday(now);
-    final current = a.shifts.where(
-      (s) => s.active && s.kind.work && monday(s.day) == week,
-    );
-    final next = a.shifts.where(
-      (s) => s.status == Status.pending && s.kind.work && s.start.isAfter(now),
-    );
+    final current = a
+        .between(week, plus(week, 7))
+        .where((s) => s.active && s.kind.work && monday(s.day) == week);
+    final next = a
+        .between(today, plus(today, 90))
+        .where(
+          (s) =>
+              s.status == Status.pending && s.kind.work && s.start.isAfter(now),
+        );
     final period = a.period(today);
     final due = a.periods.where((v) => v.balance > 0).toList();
     final pay =
@@ -51,7 +54,9 @@ class HomePage extends ConsumerWidget {
       AppColors.primary,
     );
     return AppScaffold(
-      title: 'Hola, $greeting',
+      title: a.automation.name.isEmpty
+          ? 'Hola, $greeting'
+          : 'Hola, ${a.automation.name}',
       subtitle: fmt(today, "EEEE, d 'de' MMMM"),
       action: GlassIconButton(
         AppIcons.bell,

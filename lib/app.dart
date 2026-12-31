@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:go_router/go_router.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
@@ -53,6 +55,7 @@ class _TurniaState extends ConsumerState<Turnia> {
     ],
   );
   late final AppLifecycleListener listener;
+  Timer? automationTimer;
   Future<void> refresh() async {
     try {
       await ref.read(controllerProvider.notifier).refresh();
@@ -72,6 +75,10 @@ class _TurniaState extends ConsumerState<Turnia> {
   @override
   void initState() {
     super.initState();
+    automationTimer = Timer.periodic(
+      const Duration(minutes: 1),
+      (_) => refresh(),
+    );
     listener = AppLifecycleListener(
       onResume: () {
         ref.invalidate(nowProvider);
@@ -85,6 +92,7 @@ class _TurniaState extends ConsumerState<Turnia> {
 
   @override
   void dispose() {
+    automationTimer?.cancel();
     router.dispose();
     listener.dispose();
     super.dispose();

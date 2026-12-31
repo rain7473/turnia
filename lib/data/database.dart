@@ -18,11 +18,18 @@ class TurniaDb extends GeneratedDatabase implements Store {
   factory TurniaDb.file(File file) =>
       TurniaDb(NativeDatabase.createInBackground(file));
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
   @override
   Iterable<TableInfo> get allTables => const [];
   @override
   MigrationStrategy get migration => MigrationStrategy(
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        await customStatement(
+          'CREATE TABLE automatizacion (id INTEGER PRIMARY KEY CHECK(id=1), payload TEXT NOT NULL)',
+        );
+      }
+    },
     onCreate: (m) async {
       for (final sql in [
         'CREATE TABLE jornadas (id TEXT PRIMARY KEY, day TEXT NOT NULL, kind TEXT NOT NULL, start INTEGER NOT NULL, end INTEGER NOT NULL, status TEXT NOT NULL, note TEXT NOT NULL, rate INTEGER NOT NULL CHECK(rate>=0), created TEXT NOT NULL, updated TEXT NOT NULL)',
@@ -30,6 +37,7 @@ class TurniaDb extends GeneratedDatabase implements Store {
         'CREATE TABLE pagos (id TEXT PRIMARY KEY, worked TEXT NOT NULL, received TEXT NOT NULL, amount INTEGER NOT NULL CHECK(amount>0), UNIQUE(worked,received,amount))',
         'CREATE TABLE cambios (id TEXT PRIMARY KEY, shiftId TEXT NOT NULL, payload TEXT NOT NULL)',
         'CREATE TABLE plantillas (id TEXT PRIMARY KEY, payload TEXT NOT NULL)',
+        'CREATE TABLE automatizacion (id INTEGER PRIMARY KEY CHECK(id=1), payload TEXT NOT NULL)',
         'CREATE TABLE ajustes (id INTEGER PRIMARY KEY CHECK(id=1), payload TEXT NOT NULL)',
       ]) {
         await customStatement(sql);
@@ -42,7 +50,11 @@ class TurniaDb extends GeneratedDatabase implements Store {
   @override
   Future<Agenda> load() async {
     final settings = await _rows('ajustes');
+    final automation = await _rows('automatizacion');
     return Agenda.read({
+      'automation': automation.isEmpty
+          ? null
+          : jsonDecode(automation.single['payload']),
       'prefs': settings.isEmpty
           ? jsonDecode(jsonEncode(const Preferences()))
           : jsonDecode(settings.single['payload']),
@@ -84,6 +96,10 @@ class TurniaDb extends GeneratedDatabase implements Store {
 
   @override
   Future<void> save(Agenda previous, Agenda next) => transaction(() async {
+    check(
+      jsonEncode(await load()) == jsonEncode(previous),
+      "La agenda cambió. Vuelve a intentarlo.",
+    );
     await _sync(
       'jornadas',
       previous.shifts,
@@ -112,6 +128,12 @@ class TurniaDb extends GeneratedDatabase implements Store {
       (p) => p.name,
       (p) => {'id': p.name, 'payload': jsonEncode(p)},
     );
+    if (previous.automation != next.automation) {
+      await customStatement(
+        'INSERT OR REPLACE INTO automatizacion VALUES(1,?)',
+        [jsonEncode(next.automation.toJson())],
+      );
+    }
     if (previous.prefs != next.prefs) {
       await customStatement('INSERT OR REPLACE INTO ajustes VALUES(1,?)', [
         jsonEncode(next.prefs),

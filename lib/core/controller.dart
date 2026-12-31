@@ -19,7 +19,22 @@ class Controller extends Notifier<Agenda> {
   Agenda build() => initial;
   Future<void> _queue = Future.value();
   Future<void> refresh() {
-    final task = _queue.then((_) => alerts.sync(state));
+    final task = _queue.then((_) async {
+      if (!_saving) {
+        if (store is TurniaDb) state = await store.load();
+        final from = state, next = state.reconcile(DateTime.now());
+        if (!identical(from, next)) {
+          _saving = true;
+          try {
+            await store.save(from, next);
+            state = next;
+          } finally {
+            _saving = false;
+          }
+        }
+      }
+      await alerts.sync(state);
+    });
     _queue = task.catchError((Object _) {});
     return task;
   }
@@ -30,6 +45,7 @@ class Controller extends Notifier<Agenda> {
       'La agenda cambió. Vuelve a intentarlo.',
     );
     next.prefs.validate();
+    next.automation.validate();
     _saving = true;
     try {
       await store.save(from, next);

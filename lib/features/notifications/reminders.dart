@@ -15,9 +15,10 @@ List<Reminder> reminders(Agenda a, DateTime now) {
     }
   }
 
-  for (final s in a.shifts.where(
-    (s) => s.kind.work && s.status == Status.pending,
-  )) {
+  for (final s
+      in a
+          .between(plus(now, -1), plus(now, 90))
+          .where((s) => s.kind.work && s.status == Status.pending)) {
     if (s.extra ? p.extraAlert : p.normalAlert) {
       add(
         s.start.subtract(Duration(minutes: p.lead)),
@@ -26,7 +27,7 @@ List<Reminder> reminders(Agenda a, DateTime now) {
         p.lead == 0 ? 'Es hora de comenzar.' : 'Comienza en ${p.lead} min.',
       );
     }
-    if (s.extra && p.confirmAlert) {
+    if (s.extra && p.confirmAlert && !a.automation.autoComplete) {
       add(
         s.end.add(const Duration(minutes: 5)),
         'end/${s.id}',

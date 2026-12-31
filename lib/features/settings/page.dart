@@ -4,6 +4,7 @@ import 'package:file_picker/file_picker.dart';
 
 import '../../data/backup.dart';
 import '../../ui/shared.dart';
+import '../automation/page.dart';
 import '../planner/page.dart';
 
 class SettingsPage extends ConsumerWidget {
@@ -192,6 +193,20 @@ class SettingsPage extends ConsumerWidget {
             child: Text('Crear copia de seguridad', style: _itemStyle),
           ),
         ]),
+        Panel(
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Perfil y planificación automática'),
+            subtitle: Text(
+              agenda.automation.completed
+                  ? 'Horario, días libres, feriados y confirmación'
+                  : 'Completa tus nuevas preferencias',
+            ),
+            trailing: AppIcons.right.draw(),
+            onTap: () => open(context, const SetupPage()),
+          ),
+        ),
+        gap,
         const Section('Más opciones'),
         _SettingsGroup([
           _SettingsRow(

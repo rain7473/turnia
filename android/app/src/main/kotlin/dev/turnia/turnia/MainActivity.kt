@@ -1,5 +1,27 @@
 package dev.turnia.turnia
 
+import android.app.job.JobInfo
+import android.app.job.JobScheduler
+import android.content.ComponentName
 import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.engine.FlutterEngine
+import io.flutter.plugin.common.MethodChannel
 
-class MainActivity : FlutterActivity()
+class MainActivity : FlutterActivity() {
+    companion object { @Volatile var visible = false }
+    override fun onResume() { visible = true; super.onResume() }
+    override fun onPause() { visible = false; super.onPause() }
+    override fun configureFlutterEngine(engine: FlutterEngine) {
+        super.configureFlutterEngine(engine)
+        MethodChannel(engine.dartExecutor.binaryMessenger, "turnia/automation").setMethodCallHandler { call, result ->
+            if (call.method == "schedule") {
+                val scheduler = getSystemService(JobScheduler::class.java)
+                val job = JobInfo.Builder(301, ComponentName(this, AutomationJob::class.java))
+                    .setPeriodic(15 * 60 * 1000L).setPersisted(true).build()
+                if (scheduler.schedule(job) == JobScheduler.RESULT_SUCCESS) result.success(null)
+                else result.error("schedule", "Android no pudo programar la actualización", null)
+            } else result.notImplemented()
+        }
+    }
+}
+
