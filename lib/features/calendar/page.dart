@@ -197,7 +197,7 @@ class _WeeklySummary extends StatelessWidget {
         alignment: Alignment.center,
         constraints: const BoxConstraints(minHeight: 38),
         decoration: BoxDecoration(
-          color: color,
+          color: AppColors.fill(color),
           borderRadius: BorderRadius.circular(AppRadius.pill),
         ),
         padding: const EdgeInsets.all(5),
@@ -231,7 +231,7 @@ class _WeeklyScheduleRow extends StatelessWidget {
     Widget block(Shift s) => Container(
       constraints: const BoxConstraints(minHeight: 42),
       decoration: BoxDecoration(
-        color: s.kind.tint,
+        color: AppColors.fill(s.kind.tint),
         borderRadius: BorderRadius.circular(AppRadius.cell),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),

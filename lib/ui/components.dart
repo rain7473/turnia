@@ -164,7 +164,7 @@ class FloatingBottomNavigation extends StatelessWidget {
                           curve: AppMotion.curve,
                           decoration: BoxDecoration(
                             color: index == i
-                                ? AppColors.selected
+                                ? AppColors.fill(AppColors.selected)
                                 : Colors.transparent,
                             borderRadius: BorderRadius.circular(AppRadius.tile),
                           ),
@@ -368,14 +368,16 @@ class StatusBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Container(
     decoration: BoxDecoration(
-      color: background,
+      color: AppColors.fill(background),
       borderRadius: BorderRadius.circular(AppRadius.pill),
     ),
     padding: EdgeInsets.symmetric(horizontal: horizontal, vertical: 6),
     child: Text(
       text,
       textAlign: TextAlign.center,
-      style: AppTypography.status.copyWith(color: foreground ?? AppColors.ink),
+      style: AppTypography.status.copyWith(
+        color: AppColors.text(foreground ?? AppColors.ink),
+      ),
     ),
   );
 }

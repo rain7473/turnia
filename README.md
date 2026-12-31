@@ -82,3 +82,10 @@ Al restaurar se comprueban versión, suma SHA-256, tipos, fechas, importes, dupl
 ## Fase 2
 
 Consulta la [guía del sistema visual](docs/design-system.md), el [informe de validación](docs/design/VISUAL_AUDIT.md) y el [comparador local de las 12 pantallas](docs/design/validation/index.html). Abre el HTML en un navegador conservando las carpetas de referencias y capturas. El punto de entrada de la aplicación es `lib/main.dart`. Los datos de la galería de validación viven en `test/visual/gallery.dart` y se mantienen en memoria.
+
+## Funciones nativas y automatización
+
+Las preferencias de perfil, horario regular, feriados, días libres y confirmación automática se encuentran en Ajustes, Perfil y planificación automática. El asistente se muestra en el primer inicio sin datos. Consulta [fase 3A](docs/PHASE3A.md) para reglas de recurrencia y migración.
+
+En Ajustes, Apariencia y notificaciones puedes elegir Claro, Oscuro o Automático, configurar anticipaciones independientes y enviar notificaciones de prueba. Android ofrece el widget Turnia en su selector de widgets y permite redimensionarlo. Consulta las [evidencias y límites de fase 3B](docs/PHASE3B.md).
+

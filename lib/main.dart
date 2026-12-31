@@ -61,6 +61,11 @@ class _TurniaStartupState extends State<TurniaStartup> {
           result.connectionState == ConnectionState.done && result.hasError;
       return MaterialApp(
         theme: AppTheme.light,
+        darkTheme: AppTheme.dark,
+        builder: (context, child) {
+          AppColors.dark = Theme.of(context).brightness == Brightness.dark;
+          return child!;
+        },
         debugShowCheckedModeBanner: false,
         locale: const Locale('es', 'PA'),
         supportedLocales: const [Locale('es', 'PA')],

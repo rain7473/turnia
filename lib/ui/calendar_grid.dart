@@ -48,7 +48,7 @@ class CalendarDayCell extends ConsumerWidget {
                 borderRadius: BorderRadius.circular(
                   strip ? AppRadius.pill : AppRadius.cell,
                 ),
-                color: fill,
+                color: AppColors.fill(fill),
               ),
             ),
           ),

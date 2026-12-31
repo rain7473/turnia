@@ -1,10 +1,13 @@
 import 'dart:io';
 
+import 'package:intl/date_symbol_data_local.dart';
+
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../../data/database.dart';
+import '../notifications/android.dart';
 
 const automationChannel = MethodChannel('turnia/automation');
 Future<void> scheduleAutomation() async {
@@ -15,6 +18,7 @@ Future<void> scheduleAutomation() async {
 @pragma('vm:entry-point')
 Future<void> automationBackground() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await initializeDateFormatting('es');
   TurniaDb? db;
   try {
     final directory = await getApplicationSupportDirectory();
@@ -24,6 +28,7 @@ Future<void> automationBackground() async {
       final next = previous.reconcile(DateTime.now());
       if (!identical(previous, next)) await db!.save(previous, next);
     });
+    await AndroidAlerts().sync(await db.load());
   } finally {
     await db?.close();
     await automationChannel.invokeMethod<void>('finished');

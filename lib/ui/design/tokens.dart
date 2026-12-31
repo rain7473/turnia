@@ -6,6 +6,32 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../material.dart';
 
 abstract final class AppColors {
+  static bool dark = false;
+  static Color fill(Color c) {
+    if (!dark) return c;
+    if (c == normal) return const Color(0xff214b3d);
+    if (c == extra) return const Color(0xff283e68);
+    if (c == doubleShift) return const Color(0xff67492e);
+    if (c == purple) return const Color(0xff503869);
+    if (c == red) return const Color(0xff653447);
+    if (c == off || c == selected || c == white || c == field) {
+      return const Color(0xff303a55);
+    }
+    return c;
+  }
+
+  static Color text(Color c) {
+    if (!dark) return c;
+    if (c == ink || c == icon) return const Color(0xfff0efff);
+    if (c == muted) return const Color(0xffbbc2d9);
+    if (c == done || c == normalMark) return const Color(0xff88d4aa);
+    if (c == pending || c == extraMark) return const Color(0xff9cbfff);
+    if (c == orange || c == doubleMark) return const Color(0xfff8bb82);
+    if (c == danger) return const Color(0xffffa6bc);
+    if (c == accent || c == primary) return const Color(0xffb9a8ff);
+    return c;
+  }
+
   static const primary = Color(0xff6650d9),
       accent = Color(0xff4933ac),
       ink = Color(0xff202334),
@@ -52,17 +78,18 @@ abstract final class AppTypography {
     fontVariations: [ui.FontVariation('wght', weight.value.toDouble())],
     height: 1.2,
     letterSpacing: 0,
-    color: color,
+    color: AppColors.text(color),
   );
-  static final title = style(30, FontWeight.w700),
-      hero = style(24, FontWeight.w700),
-      section = style(18, FontWeight.w600),
-      body = style(15, FontWeight.w600),
-      subtitle = style(13, FontWeight.w500, AppColors.muted),
-      caption = style(12, FontWeight.w500, AppColors.muted),
-      tag = style(11, FontWeight.w600, AppColors.accent),
-      highlight = style(16, FontWeight.w500, AppColors.accent),
-      status = style(11, FontWeight.w600);
+  static TextStyle get title => style(30, FontWeight.w700);
+  static TextStyle get hero => style(24, FontWeight.w700);
+  static TextStyle get section => style(18, FontWeight.w600);
+  static TextStyle get body => style(15, FontWeight.w600);
+  static TextStyle get subtitle => style(13, FontWeight.w500, AppColors.muted);
+  static TextStyle get caption => style(12, FontWeight.w500, AppColors.muted);
+  static TextStyle get tag => style(11, FontWeight.w600, AppColors.accent);
+  static TextStyle get highlight =>
+      style(16, FontWeight.w500, AppColors.accent);
+  static TextStyle get status => style(11, FontWeight.w600);
   static final sizes = {
     FontWeight.w500: [10, 11, 12, 13, 14, 16],
     FontWeight.w600: [10, 11, 12, 13, 14, 15, 18],
@@ -183,7 +210,7 @@ enum AppIcons {
         'assets/icons/${file ?? name}.svg',
         width: size,
         height: size,
-        colorFilter: ColorFilter.mode(color, BlendMode.srcIn),
+        colorFilter: ColorFilter.mode(AppColors.text(color), BlendMode.srcIn),
         excludeFromSemantics: true,
       );
 }
@@ -196,6 +223,24 @@ abstract final class AppMotion {
 }
 
 abstract final class AppTheme {
+  static ThemeData get dark => ThemeData.dark(useMaterial3: true).copyWith(
+    scaffoldBackgroundColor: Colors.transparent,
+    filledButtonTheme: light.filledButtonTheme,
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        foregroundColor: const Color(0xffc5baff),
+        backgroundColor: const Color(0xff303a55),
+      ),
+    ),
+    colorScheme: const ColorScheme.dark(
+      primary: Color(0xffb9a8ff),
+      surface: Color(0xff242d46),
+    ),
+    inputDecorationTheme: light.inputDecorationTheme.copyWith(
+      fillColor: const Color(0xb32b3451),
+    ),
+    textTheme: ThemeData.dark().textTheme.apply(fontFamily: 'Inter'),
+  );
   static ThemeData get light => ThemeData(
     useMaterial3: true,
     fontFamily: 'Inter',

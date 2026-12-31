@@ -15,22 +15,9 @@ const teal = AppColors.primary,
 const inset = EdgeInsets.fromLTRB(22, 16, 22, 32),
     gap = SizedBox(height: 14),
     small = SizedBox(height: 8);
-const heading = TextStyle(
-  fontFamily: 'Inter',
-  fontSize: 18,
-  fontWeight: FontWeight.w600,
-  height: 1.2,
-  color: ink,
-  letterSpacing: 0,
-);
-const label = TextStyle(
-  fontFamily: 'Inter',
-  fontSize: 13,
-  fontWeight: FontWeight.w500,
-  height: 1.2,
-  color: muted,
-  letterSpacing: 0,
-);
+TextStyle get heading => AppTypography.section;
+
+TextStyle get label => AppTypography.subtitle;
 const radius = BorderRadius.all(Radius.circular(AppRadius.panel));
 ThemeData get turniaTheme => AppTheme.light;
 

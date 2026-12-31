@@ -428,8 +428,7 @@ class DayPage extends ConsumerWidget {
                   style: AppTypography.style(13, FontWeight.w600),
                 ),
                 small,
-                if (notes.isEmpty)
-                  const Text('Sin observaciones.', style: label),
+                if (notes.isEmpty) Text('Sin observaciones.', style: label),
                 for (final s in notes)
                   Text(
                     notes.length == 1 ? s.note : '${s.kind.title} · ${s.note}',

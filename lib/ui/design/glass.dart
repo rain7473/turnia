@@ -8,7 +8,11 @@ class AtmosphericBackground extends StatelessWidget {
   Widget build(BuildContext context) => Stack(
     fit: StackFit.expand,
     children: [
-      const RepaintBoundary(child: CustomPaint(painter: _Atmosphere())),
+      RepaintBoundary(
+        child: CustomPaint(
+          painter: _Atmosphere(Theme.of(context).brightness == Brightness.dark),
+        ),
+      ),
       BackdropGroup(child: child),
     ],
   );
@@ -17,13 +21,25 @@ class AtmosphericBackground extends StatelessWidget {
 // Draw the three original SVG ellipses in one static layer. This avoids
 // decoding unsupported filter primitives and three separate ImageFilters.
 class _Atmosphere extends CustomPainter {
-  const _Atmosphere();
+  final bool dark;
+  const _Atmosphere(this.dark);
   @override
   void paint(Canvas canvas, Size size) {
     final bounds = Offset.zero & size;
     canvas.drawRect(
       bounds,
-      Paint()..shader = AppGradients.atmosphere(size).createShader(bounds),
+      Paint()
+        ..shader =
+            (dark
+                    ? const LinearGradient(
+                        colors: [
+                          Color(0xff171c35),
+                          Color(0xff272043),
+                          Color(0xff12283b),
+                        ],
+                      )
+                    : AppGradients.atmosphere(size))
+                .createShader(bounds),
     );
     canvas.save();
     canvas.clipRect(bounds);
@@ -35,7 +51,7 @@ class _Atmosphere extends CustomPainter {
       canvas.drawOval(
         rect,
         Paint()
-          ..color = color
+          ..color = dark ? color.withValues(alpha: .09) : color
           ..maskFilter = MaskFilter.blur(BlurStyle.normal, sigma),
       );
     }
@@ -43,7 +59,7 @@ class _Atmosphere extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_Atmosphere oldDelegate) => false;
+  bool shouldRepaint(_Atmosphere oldDelegate) => dark != oldDelegate.dark;
 }
 
 class GlassPanel extends StatelessWidget {
@@ -65,19 +81,30 @@ class GlassPanel extends StatelessWidget {
   });
   @override
   Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
     final corners = BorderRadius.circular(radius);
     final surface = Container(
       constraints: BoxConstraints(minHeight: minHeight),
       padding: padding,
       decoration: BoxDecoration(
-        color: gradient == null ? effect.fill : null,
-        gradient: gradient,
+        color: dark
+            ? const Color(0xb32b3451)
+            : gradient == null
+            ? effect.fill
+            : null,
+        gradient: dark
+            ? (gradient == null
+                  ? null
+                  : const LinearGradient(
+                      colors: [Color(0xdf393154), Color(0xdf283955)],
+                    ))
+            : gradient,
         borderRadius: corners,
       ),
       foregroundDecoration: BoxDecoration(
         borderRadius: corners,
         border: Border.all(
-          color: AppColors.border,
+          color: dark ? const Color(0x557e83ac) : AppColors.border,
           width: AppGlassEffects.border,
         ),
       ),

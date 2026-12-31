@@ -125,7 +125,9 @@ class ShiftCard extends ConsumerWidget {
                     ),
                     alignment: Alignment.center,
                     decoration: BoxDecoration(
-                      color: s.active ? s.kind.tint : AppColors.off,
+                      color: AppColors.fill(
+                        s.active ? s.kind.tint : AppColors.off,
+                      ),
                       borderRadius: BorderRadius.circular(
                         showDay ? AppRadius.pill : AppRadius.tile,
                       ),
@@ -249,7 +251,7 @@ class HistoryPage extends ConsumerWidget {
                   description(c.before!),
                   AppIcons.chevronDown.draw(color: teal, size: 18),
                 ] else
-                  const Text('Registro inicial', style: label),
+                  Text('Registro inicial', style: label),
                 if (c.after != null) description(c.after!),
                 if (c.reason.isNotEmpty) ...[
                   small,

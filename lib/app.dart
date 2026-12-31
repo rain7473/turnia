@@ -1,5 +1,8 @@
 import 'dart:async';
 
+import 'features/notifications/android.dart';
+import 'features/automation/background.dart';
+
 import 'package:go_router/go_router.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
@@ -59,6 +62,16 @@ class _TurniaState extends ConsumerState<Turnia> {
   Future<void> refresh() async {
     try {
       await ref.read(controllerProvider.notifier).refresh();
+      final day =
+          notificationDay.value ??
+          await automationChannel.invokeMethod<String>('launchDay');
+      if (day != null && day.isNotEmpty && mounted) {
+        notificationDay.value = null;
+        final navigation = router.routerDelegate.navigatorKey.currentContext;
+        if (navigation != null && navigation.mounted) {
+          open(navigation, DayPage(parseDay(day)));
+        }
+      }
     } catch (_) {
       if (mounted) {
         messenger.currentState?.showSnackBar(
@@ -75,6 +88,7 @@ class _TurniaState extends ConsumerState<Turnia> {
   @override
   void initState() {
     super.initState();
+    notificationDay.addListener(refresh);
     automationTimer = Timer.periodic(
       const Duration(minutes: 1),
       (_) => refresh(),
@@ -92,6 +106,7 @@ class _TurniaState extends ConsumerState<Turnia> {
 
   @override
   void dispose() {
+    notificationDay.removeListener(refresh);
     automationTimer?.cancel();
     router.dispose();
     listener.dispose();
@@ -100,20 +115,32 @@ class _TurniaState extends ConsumerState<Turnia> {
 
   @override
   Widget build(BuildContext context) {
+    final appearance = ref.watch(
+      controllerProvider.select((a) => a.prefs.appearance),
+    );
     final h24 = ref.watch(controllerProvider.select((a) => a.prefs.h24));
     return MaterialApp.router(
       title: 'Turnia',
       debugShowCheckedModeBanner: false,
       theme: turniaTheme,
+      darkTheme: AppTheme.dark,
+      themeMode: appearance == 'dark'
+          ? ThemeMode.dark
+          : appearance == 'light'
+          ? ThemeMode.light
+          : ThemeMode.system,
       routerConfig: router,
       scaffoldMessengerKey: messenger,
       locale: const Locale('es', 'PA'),
       supportedLocales: const [Locale('es', 'PA')],
       localizationsDelegates: Turnia.delegates,
-      builder: (context, child) => MediaQuery(
-        data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: h24),
-        child: child!,
-      ),
+      builder: (context, child) {
+        AppColors.dark = Theme.of(context).brightness == Brightness.dark;
+        return MediaQuery(
+          data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: h24),
+          child: child!,
+        );
+      },
     );
   }
 }

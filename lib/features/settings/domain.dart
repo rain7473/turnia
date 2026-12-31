@@ -3,10 +3,21 @@ import '../shifts/domain.dart';
 
 class Preferences {
   final int rate, delay, lead, payLead;
-  final String currency;
+  final String currency, appearance;
+  final List<int>? normalLeadsOverride,
+      extraLeadsOverride,
+      paymentLeadsOverride;
+  List<int> get normalLeads => normalLeadsOverride ?? [lead];
+  List<int> get extraLeads =>
+      extraLeadsOverride ?? (lead == 60 ? [1440, 60] : [lead]);
+  List<int> get paymentLeads => paymentLeadsOverride ?? [payLead * 1440];
   final bool h24, normalAlert, extraAlert, confirmAlert, payAlert;
   final Slot normal, extra;
   const Preferences({
+    this.appearance = 'system',
+    this.normalLeadsOverride,
+    this.extraLeadsOverride,
+    this.paymentLeadsOverride,
     this.rate = 0,
     this.delay = 2,
     this.currency = 'USD',
@@ -23,6 +34,15 @@ class Preferences {
   bool get notifications =>
       normalAlert || extraAlert || confirmAlert || payAlert;
   void validate() {
+    check(
+      ['light', 'dark', 'system'].contains(appearance) &&
+          [
+            ...normalLeads,
+            ...extraLeads,
+            ...paymentLeads,
+          ].every((v) => v >= 0 && v <= 10080),
+      'Preferencias de avisos inválidas.',
+    );
     normal.validate();
     extra.validate();
     check(
@@ -40,6 +60,10 @@ class Preferences {
   }
 
   Json toJson() => {
+    'appearance': appearance,
+    'normalLeads': normalLeads,
+    'extraLeads': extraLeads,
+    'paymentLeads': paymentLeads,
     'rate': rate,
     'delay': delay,
     'currency': currency,
@@ -54,6 +78,12 @@ class Preferences {
     'extra': extra.toJson(),
   };
   factory Preferences.read(Json j) => Preferences(
+    appearance: j['appearance'] ?? 'system',
+    normalLeadsOverride: List<int>.from(j['normalLeads'] ?? [j['lead']]),
+    extraLeadsOverride: List<int>.from(j['extraLeads'] ?? [j['lead']]),
+    paymentLeadsOverride: List<int>.from(
+      j['paymentLeads'] ?? [j['payLead'] * 1440],
+    ),
     rate: j['rate'],
     delay: j['delay'],
     currency: j['currency'],

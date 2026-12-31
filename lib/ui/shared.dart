@@ -77,12 +77,7 @@ class Empty extends StatelessWidget {
       children: [
         AppIcons.calendar.draw(color: teal, size: 24),
         const SizedBox(width: 14),
-        Expanded(
-          child: Text(
-            message,
-            style: const TextStyle(color: muted, height: 1.45),
-          ),
-        ),
+        Expanded(child: Text(message, style: label.copyWith(height: 1.45))),
       ],
     ),
   );
@@ -116,7 +111,7 @@ class DataLine extends StatelessWidget {
             textAlign: TextAlign.end,
             style: TextStyle(
               fontSize: bold ? 17 : 14,
-              color: bold ? teal : ink,
+              color: AppColors.text(bold ? teal : ink),
               fontWeight: FontWeight.w700,
             ),
           ),

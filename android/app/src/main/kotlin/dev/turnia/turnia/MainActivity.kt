@@ -9,12 +9,16 @@ import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
     companion object { @Volatile var visible = false }
+    override fun onNewIntent(intent: android.content.Intent) { super.onNewIntent(intent); setIntent(intent) }
     override fun onResume() { visible = true; super.onResume() }
     override fun onPause() { visible = false; super.onPause() }
     override fun configureFlutterEngine(engine: FlutterEngine) {
         super.configureFlutterEngine(engine)
         MethodChannel(engine.dartExecutor.binaryMessenger, "turnia/automation").setMethodCallHandler { call, result ->
-            if (call.method == "schedule") {
+            if(call.method=="launchDay"){result.success(intent.getStringExtra("turnia_day"));intent.removeExtra("turnia_day")}
+            else if(call.method=="notificationSettings"){
+                startActivity(android.content.Intent("android.settings.APP_NOTIFICATION_SETTINGS").putExtra("android.provider.extra.APP_PACKAGE",packageName));result.success(null)
+            } else if (call.method == "schedule") {
                 val scheduler = getSystemService(JobScheduler::class.java)
                 val job = JobInfo.Builder(301, ComponentName(this, AutomationJob::class.java))
                     .setPeriodic(15 * 60 * 1000L).setPersisted(true).build()

@@ -18,7 +18,8 @@ class _SetupPageState extends ConsumerState<SetupPage> {
   late bool enabled = prior?.enabled ?? true,
       holidays = prior?.holidays ?? true;
   late bool automatic = config.completed ? config.autoComplete : true;
-  late bool remind = initial.prefs.extraAlert, pay = initial.prefs.payAlert;
+  late bool remind = widget.first ? true : initial.prefs.extraAlert,
+      pay = initial.prefs.payAlert;
   late String name = config.name,
       surname = config.surname,
       profession = config.profession,

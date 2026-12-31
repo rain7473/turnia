@@ -5,6 +5,10 @@ import 'package:timezone/timezone.dart' as tz;
 
 import '../../core/agenda.dart';
 import 'reminders.dart';
+import 'widget.dart';
+import '../../ui/material.dart';
+
+final notificationDay = ValueNotifier<String?>(null);
 
 class AndroidAlerts implements Alerts {
   final plugin = FlutterLocalNotificationsPlugin();
@@ -13,10 +17,17 @@ class AndroidAlerts implements Alerts {
     if (_ready) return;
     tzdata.initializeTimeZones();
     await plugin.initialize(
+      onDidReceiveNotificationResponse: (r) {
+        notificationDay.value = _day(r.payload);
+      },
       settings: const InitializationSettings(
         android: AndroidInitializationSettings('ic_reminder'),
       ),
     );
+    final launch = await plugin.getNotificationAppLaunchDetails();
+    if (launch?.didNotificationLaunchApp == true) {
+      notificationDay.value = _day(launch?.notificationResponse?.payload);
+    }
     _ready = true;
   }
 
@@ -24,6 +35,8 @@ class AndroidAlerts implements Alerts {
       .resolvePlatformSpecificImplementation<
         AndroidFlutterLocalNotificationsPlugin
       >()!;
+  String? _day(String? payload) =>
+      RegExp(r'\d{4}-\d{2}-\d{2}').firstMatch(payload ?? '')?.group(0);
   @override
   Future<bool> request() async {
     await _init();
@@ -33,6 +46,7 @@ class AndroidAlerts implements Alerts {
   @override
   Future<void> sync(Agenda agenda) async {
     await _init();
+    await updateTurniaWidget(agenda);
     if (!agenda.prefs.notifications) {
       await plugin.cancelAllPendingNotifications();
       return;
@@ -53,6 +67,7 @@ class AndroidAlerts implements Alerts {
     final queued = await plugin.pendingNotificationRequests();
     final used = <int>{};
     for (final old in queued) {
+      if (old.id == 2147483646) continue;
       if (wanted.remove(old.payload) == null) {
         await plugin.cancel(id: old.id);
       } else {
@@ -65,6 +80,15 @@ class AndroidAlerts implements Alerts {
         id++;
       }
       final r = entry.value;
+      var stable = 2166136261;
+      for (final c in entry.key.codeUnits) {
+        stable = ((stable ^ c) * 16777619) & 0x7fffffff;
+      }
+      id = stable == 2147483646 ? stable - 1 : stable;
+      while (used.contains(id)) {
+        id++;
+      }
+      used.add(id);
       await plugin.zonedSchedule(
         id: id++,
         title: r.title,

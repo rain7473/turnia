@@ -5,6 +5,7 @@ import 'package:file_picker/file_picker.dart';
 import '../../data/backup.dart';
 import '../../ui/shared.dart';
 import '../automation/page.dart';
+import '../notifications/settings.dart';
 import '../planner/page.dart';
 
 class SettingsPage extends ConsumerWidget {
@@ -81,6 +82,10 @@ class SettingsPage extends ConsumerWidget {
       final p = agenda.prefs;
       return agenda.copy(
         prefs: Preferences(
+          appearance: p.appearance,
+          normalLeadsOverride: p.normalLeads,
+          extraLeadsOverride: p.extraLeads,
+          paymentLeadsOverride: p.paymentLeads,
           rate: p.rate,
           delay: p.delay,
           currency: p.currency,
@@ -207,6 +212,10 @@ class SettingsPage extends ConsumerWidget {
           ),
         ),
         gap,
+        SecondaryButton(
+          'Apariencia y notificaciones',
+          () => open(context, const NativeSettings()),
+        ),
         const Section('Más opciones'),
         _SettingsGroup([
           _SettingsRow(
@@ -417,6 +426,10 @@ class _PrefsPageState extends ConsumerState<PrefsPage> {
     setState(() => submitting = true);
     try {
       final next = Preferences(
+        appearance: p.appearance,
+        normalLeadsOverride: p.normalLeads,
+        extraLeadsOverride: p.extraLeads,
+        paymentLeadsOverride: p.paymentLeads,
         rate: cents(rate),
         currency: currency.trim().toUpperCase(),
         delay: int.tryParse(delay) ?? -1,
