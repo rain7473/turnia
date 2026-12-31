@@ -13,3 +13,11 @@ Se completaron el tema de producción, los colores semánticos, los iconos compl
 ## B · Componentes compartidos
 
 Se incorporaron el contenedor de página, la cabecera de detalle, la barra flotante sobre las mismas ramas, la cuadrícula mensual, los controles de hora y tipo, las acciones modales y las superficies comunes. Las tarjetas especializadas se integran con su pantalla en C. La primera pasada detectó que el fondo de cristal tapaba la respuesta táctil de ListTile. Se añadió Material transparente dentro de cada panel. Las seis pruebas de interfaz funcionales pasaron tras la corrección.
+
+## C · Las doce pantallas
+
+Se integraron Inicio, las dos vistas del calendario, detalle diario, registro, planificación, movimiento, historial, ingresos, período, ajustes y estadísticas. La agenda de revisión se construye en memoria desde test/visual/gallery.dart. Se capturaron dos series completas en el emulador de pruebas TurniaRegression, Android 15 a 390 × 844 lógicos. La carpeta validation conserva la versión revisada.
+
+La primera comparación mostró que TableCalendar ajustaba el fondo al dígito. Se expandió la celda, se añadió la previsualización de doblaje en el destino y se adelantó la acción de guardar la semana. Se corrigieron alineaciones de los importes y estados, la anchura de la etiqueta de Inicio y el orden de los cobros abiertos. A 320 puntos con escala doble se detectó un desbordamiento en el selector de tipo. Se sustituyó la fila por una distribución en varias líneas. El fondo agrupa las tres elipses en una capa de dibujo con sus desenfoques nativos. La segunda pasada dejó de emitir avisos de filtros SVG.
+
+Análisis sin incidencias y 20 pruebas correctas, incluidas las 12 vistas con desplazamiento en tres configuraciones y teclado simulado en registro y movimiento. La auditoría final revisará los flujos que atraviesan varias pantallas y el espacio junto a las barras Android.

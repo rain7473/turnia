@@ -149,7 +149,7 @@ class MonthPicker extends StatelessWidget {
             );
             if (d != null && context.mounted) select(d);
           },
-          child: Text(monthName(current), style: heading),
+          child: Text(monthName(current), style: AppTypography.body),
         ),
       ),
       IconButton(

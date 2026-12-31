@@ -78,7 +78,7 @@ class AppScaffold extends StatelessWidget {
             keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
             padding: EdgeInsets.fromLTRB(
               AppSpacing.margin,
-              back ? 14 : 19,
+              back ? 13 : 18,
               AppSpacing.margin,
               back && navIndex == null
                   ? MediaQuery.paddingOf(context).bottom + 24
@@ -359,14 +359,21 @@ class StatusBadge extends StatelessWidget {
   final String text;
   final Color background;
   final Color? foreground;
-  const StatusBadge(this.text, this.background, {super.key, this.foreground});
+  final double horizontal;
+  const StatusBadge(
+    this.text,
+    this.background, {
+    super.key,
+    this.foreground,
+    this.horizontal = 16,
+  });
   @override
   Widget build(BuildContext context) => Container(
     decoration: BoxDecoration(
       color: background,
       borderRadius: BorderRadius.circular(AppRadius.pill),
     ),
-    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+    padding: EdgeInsets.symmetric(horizontal: horizontal, vertical: 6),
     child: Text(
       text,
       textAlign: TextAlign.center,

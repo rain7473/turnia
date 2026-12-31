@@ -105,6 +105,12 @@ abstract final class AppShadows {
 }
 
 abstract final class AppGradients {
+  // The exported ellipses, without the SVG filter margins.
+  static const auras = [
+    (Rect.fromLTWH(112, -85, 370, 300), Color(0x6ebeb1f2), 32.0),
+    (Rect.fromLTWH(-133, 214, 280, 380), Color(0x8ad0e9f6), 30.0),
+    (Rect.fromLTWH(105, 559, 350, 260), Color(0x59f6dbd2), 34.0),
+  ];
   static const hero = LinearGradient(
         colors: [Color(0xd9f7f5ff), Color(0xd9d0c7fb)],
       ),
@@ -127,9 +133,9 @@ abstract final class AppGradients {
 enum AppGlassEffects {
   segment(0x70),
   week(0x99),
-  history(0x9e),
+  history(0xa6),
   period(0xa3),
-  summary(0xa6),
+  summary(0x9e),
   day(0xa8),
   chart(0xb0),
   action(0xba),

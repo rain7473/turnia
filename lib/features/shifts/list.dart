@@ -3,100 +3,120 @@ import 'cards.dart';
 
 class ShiftsPage extends ConsumerStatefulWidget {
   final DateTime? initial;
-  const ShiftsPage({super.key, this.initial});
+  final Status? initialFilter;
+  const ShiftsPage({super.key, this.initial, this.initialFilter});
   @override
   ConsumerState<ShiftsPage> createState() => _ShiftsPageState();
 }
 
 class _ShiftsPageState extends ConsumerState<ShiftsPage> {
-  late DateTime current = month(widget.initial ?? DateTime.now());
-  Status? filter;
+  late DateTime current = month(widget.initial ?? ref.read(nowProvider));
+  late Status? filter = widget.initialFilter;
+
+  Future<void> register() async {
+    final today = date(ref.read(nowProvider));
+    final d = await open<DateTime>(
+      context,
+      Editor(month(today) == current ? today : current, initial: Kind.extra),
+    );
+    if (d != null && mounted) {
+      setState(() {
+        current = month(d);
+        filter = null;
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final a = ref.watch(controllerProvider);
     final period = a.period(current);
+    final minutes = period.done.total((s) => s.minutes);
+    final n = period.done.length;
     final list = period.shifts
         .where((s) => filter == null || s.status == filter)
         .toList();
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Mis turnos'),
-        actions: [
-          IconButton(
-            tooltip: 'Registrar turno',
-            icon: const Icon(Icons.add_circle_outline),
-            onPressed: () async {
-              final today = date(DateTime.now());
-              final d = await open<DateTime>(
-                context,
-                Editor(
-                  month(today) == current ? today : current,
-                  initial: Kind.extra,
-                ),
-              );
-              if (d != null && mounted) {
-                setState(() {
-                  current = month(d);
-                  filter = null;
-                });
-              }
-            },
-          ),
-        ],
-      ),
-      body: ListView.builder(
-        padding: inset,
-        itemCount: list.length + 1,
-        itemBuilder: (context, i) {
-          if (i > 0) return ShiftCard(list[i - 1], showDay: true);
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+    return AppScaffold(
+      back: widget.initial != null,
+      title: 'Mis turnos',
+      subtitle: 'Consulta y gestiona tus turnos',
+      action: GlassIconButton(AppIcons.plus, 'Registrar turno', register),
+      children: [
+        GlassSelector<Status?>(
+          options: {
+            Status.done: 'Realizados',
+            Status.pending: 'Pendientes',
+            if (period.cancelled > 0 || filter == Status.cancelled)
+              Status.cancelled: 'Cancelados',
+            null: 'Todos',
+          },
+          value: filter,
+          onChanged: (v) => setState(() => filter = v),
+        ),
+        const SizedBox(height: 12),
+        GlassPanel(
+          grouped: true,
+          padding: EdgeInsets.zero,
+          minHeight: 49,
+          effect: AppGlassEffects.chart,
+          child: MonthPicker(current, (d) => setState(() => current = d)),
+        ),
+        const SizedBox(height: 12),
+        GlassPanel(
+          grouped: true,
+          effect: AppGlassEffects.summary,
+          minHeight: 73,
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 12),
+          child: Row(
             children: [
-              MonthPicker(current, (d) => setState(() => current = d)),
-              Panel(
-                Column(
+              Expanded(
+                flex: 7,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    DataLine('Realizados', '${period.done.length}'),
-                    DataLine('Pendientes', '${period.pending.length}'),
-                    DataLine('Cancelados', '${period.cancelled}'),
-                    DataLine(
-                      'Horas realizadas',
-                      hours(period.done.total((s) => s.minutes)),
+                    Text(
+                      n == 1 ? '1 turno realizado' : '$n turnos realizados',
+                      style: AppTypography.style(14, FontWeight.w600),
                     ),
-                    const Divider(),
-                    DataLine(
-                      'Generado',
-                      money(period.generated, a.prefs),
-                      bold: true,
+                    small,
+                    Text(
+                      minutes % 60 == 0
+                          ? '${minutes ~/ 60} horas'
+                          : hours(minutes),
+                      style: AppTypography.subtitle,
                     ),
-                  ],
-                ),
-              ),
-              gap,
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: [
-                    for (final v in [null, ...Status.values])
-                      Padding(
-                        padding: const EdgeInsets.only(right: 6),
-                        child: ChoiceChip(
-                          showCheckmark: false,
-                          label: Text(v == null ? 'Todos' : '${v.title}s'),
-                          selected: filter == v,
-                          onSelected: (_) => setState(() => filter = v),
-                        ),
+                    if (filter != Status.done) ...[
+                      small,
+                      Text(
+                        '${period.pending.length} pendientes · ${period.cancelled} cancelados',
+                        style: AppTypography.caption,
                       ),
+                    ],
                   ],
                 ),
               ),
-              gap,
-              if (list.isEmpty)
-                const Empty('No hay turnos adicionales para esta selección.'),
+              const SizedBox(width: 8),
+              Expanded(
+                flex: 4,
+                child: Text(
+                  compactMoney(period.generated, a.prefs),
+                  textAlign: TextAlign.center,
+                  style: AppTypography.hero.copyWith(color: AppColors.accent),
+                ),
+              ),
             ],
-          );
-        },
-      ),
+          ),
+        ),
+        gap,
+        if (list.isEmpty)
+          const Empty('No hay turnos adicionales para esta selección.'),
+        for (final s in list)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 6),
+            child: ShiftCard(s, showDay: true, quickAction: filter == null),
+          ),
+      ],
     );
   }
 }

@@ -89,11 +89,12 @@ class CalendarDayCell extends StatelessWidget {
   }
 }
 
-class MonthGrid extends StatelessWidget {
+class MonthGrid extends ConsumerWidget {
   final DateTime day;
   final ValueChanged<DateTime> onSelected;
   final bool compact;
   final List<Shift> shifts;
+  final Shift? preview;
   final VoidCallback? onOpen;
   const MonthGrid({
     super.key,
@@ -101,21 +102,27 @@ class MonthGrid extends StatelessWidget {
     required this.onSelected,
     this.compact = false,
     this.shifts = const [],
+    this.preview,
     this.onOpen,
   });
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final current = month(day);
     final items = <DateTime, List<Shift>>{};
     for (final s in shifts) {
-      if (month(s.day) == current) (items[s.day] ??= []).add(s);
+      if (s.id != preview?.id && month(s.day) == current) {
+        (items[s.day] ??= []).add(s);
+      }
+    }
+    if (preview != null) {
+      (items[day] ??= []).add(preview!.edit(day: day));
     }
     final scale = MediaQuery.textScalerOf(context).scale(13) / 13;
     final row = (compact ? 33.0 : 43.0) * scale.clamp(1, 1.4);
-    final today = date(DateTime.now());
+    final today = date(ref.watch(nowProvider));
     return GlassPanel(
       grouped: true,
-      padding: EdgeInsets.fromLTRB(14, 5, 14, compact ? 10 : 16),
+      padding: EdgeInsets.fromLTRB(14, 5, 14, compact ? 20 : 12),
       child: Column(
         children: [
           Row(
@@ -205,10 +212,12 @@ class MonthGrid extends StatelessWidget {
                         horizontal: 2.5,
                         vertical: 2,
                       ),
-                      child: CalendarDayCell(
-                        d,
-                        items[date(d)] ?? const [],
-                        selected: isSameDay(day, d),
+                      child: SizedBox.expand(
+                        child: CalendarDayCell(
+                          d,
+                          items[date(d)] ?? const [],
+                          selected: isSameDay(day, d),
+                        ),
                       ),
                     ),
             ),

@@ -1,7 +1,3 @@
-import 'dart:ui' as ui;
-
-import 'package:flutter_svg/flutter_svg.dart';
-
 import '../material.dart';
 import 'tokens.dart';
 
@@ -12,50 +8,42 @@ class AtmosphericBackground extends StatelessWidget {
   Widget build(BuildContext context) => Stack(
     fit: StackFit.expand,
     children: [
-      RepaintBoundary(
-        child: LayoutBuilder(
-          builder: (_, constraints) {
-            final size = constraints.biggest;
-            final sx = size.width / AppSpacing.reference.width,
-                sy = size.height / AppSpacing.reference.height;
-            // Bounds include the transparent filter padding exported in each SVG.
-            Widget aura(String name, Rect bounds, double sigma) => Positioned(
-              left: bounds.left * sx,
-              top: bounds.top * sy,
-              width: bounds.width * sx,
-              height: bounds.height * sy,
-              child: ImageFiltered(
-                imageFilter: ui.ImageFilter.blur(
-                  sigmaX: sigma * sx,
-                  sigmaY: sigma * sy,
-                  tileMode: ui.TileMode.decal,
-                ),
-                child: SvgPicture.asset(
-                  'assets/figma/${name}Aura.svg',
-                  fit: BoxFit.fill,
-                  excludeFromSemantics: true,
-                ),
-              ),
-            );
-            return DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: AppGradients.atmosphere(size),
-              ),
-              child: Stack(
-                clipBehavior: Clip.hardEdge,
-                children: [
-                  aura('Lavender', const Rect.fromLTWH(48, -149, 498, 428), 32),
-                  aura('Ice', const Rect.fromLTWH(-193, 154, 400, 500), 30),
-                  aura('Peach', const Rect.fromLTWH(37, 491, 486, 396), 34),
-                ],
-              ),
-            );
-          },
-        ),
-      ),
+      const RepaintBoundary(child: CustomPaint(painter: _Atmosphere())),
       BackdropGroup(child: child),
     ],
   );
+}
+
+// Draw the three original SVG ellipses in one static layer. This avoids
+// decoding unsupported filter primitives and three separate ImageFilters.
+class _Atmosphere extends CustomPainter {
+  const _Atmosphere();
+  @override
+  void paint(Canvas canvas, Size size) {
+    final bounds = Offset.zero & size;
+    canvas.drawRect(
+      bounds,
+      Paint()..shader = AppGradients.atmosphere(size).createShader(bounds),
+    );
+    canvas.save();
+    canvas.clipRect(bounds);
+    canvas.scale(
+      size.width / AppSpacing.reference.width,
+      size.height / AppSpacing.reference.height,
+    );
+    for (final (rect, color, sigma) in AppGradients.auras) {
+      canvas.drawOval(
+        rect,
+        Paint()
+          ..color = color
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, sigma),
+      );
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_Atmosphere oldDelegate) => false;
 }
 
 class GlassPanel extends StatelessWidget {

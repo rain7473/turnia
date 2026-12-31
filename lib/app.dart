@@ -10,6 +10,9 @@ import 'ui/shared.dart';
 
 class Turnia extends ConsumerStatefulWidget {
   const Turnia({super.key});
+  // TableCalendar depends on the SDK Material localizations.
+  // ignore: deprecated_member_use
+  static const delegates = GlobalMaterialLocalizations.delegates;
   @override
   ConsumerState<Turnia> createState() => _TurniaState();
 }
@@ -98,9 +101,7 @@ class _TurniaState extends ConsumerState<Turnia> {
       scaffoldMessengerKey: messenger,
       locale: const Locale('es', 'PA'),
       supportedLocales: const [Locale('es', 'PA')],
-      // TableCalendar depends on the framework's Material localizations.
-      // ignore: deprecated_member_use
-      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      localizationsDelegates: Turnia.delegates,
       builder: (context, child) => MediaQuery(
         data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: h24),
         child: child!,

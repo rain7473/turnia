@@ -1,36 +1,19 @@
-import 'dart:async';
+import 'package:go_router/go_router.dart';
 
 import '../../ui/shared.dart';
 import '../planner/page.dart';
+import '../settings/page.dart';
 import '../shifts/cards.dart';
 import '../shifts/list.dart';
 import '../income/detail.dart';
 
-class HomePage extends ConsumerStatefulWidget {
+class HomePage extends ConsumerWidget {
   const HomePage({super.key});
   @override
-  ConsumerState<HomePage> createState() => _HomePageState();
-}
-
-class _HomePageState extends ConsumerState<HomePage> {
-  late final Timer timer;
-  @override
-  void initState() {
-    super.initState();
-    timer = Timer.periodic(const Duration(minutes: 1), (_) => setState(() {}));
-  }
-
-  @override
-  void dispose() {
-    timer.cancel();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final a = ref.watch(controllerProvider);
-    final now = DateTime.now(), today = date(DateTime.now());
-    final week = monday(today);
+    final now = ref.watch(nowProvider);
+    final today = date(now), week = monday(now);
     final current = a.shifts.where(
       (s) => s.active && s.kind.work && monday(s.day) == week,
     );
@@ -42,214 +25,259 @@ class _HomePageState extends ConsumerState<HomePage> {
     final pay =
         due.where((v) => !v.expected.isBefore(month(today))).firstOrNull ??
         due.firstOrNull;
-    Widget upcoming(Shift? s, Kind kind) {
-      final color = kind.color;
-      return ListTile(
-        contentPadding: EdgeInsets.zero,
-        leading: CircleAvatar(
-          backgroundColor: color.withValues(alpha: .09),
-          child: kind.glyph.draw(color: color, size: 21),
+    final actions = Row(
+      children: [
+        Expanded(
+          child: PrimaryButton('Registrar', () => open(context, Editor(today))),
         ),
-        title: Text(
-          kind == Kind.normal
-              ? 'Próxima jornada normal'
-              : 'Próximo turno adicional',
-          style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 15),
+        const SizedBox(width: 10),
+        Expanded(
+          child: SecondaryButton(
+            'Planificar',
+            () => open(context, Planner(today)),
+          ),
         ),
-        subtitle: Text(
-          s == null
-              ? 'Sin programar'
-              : '${fmt(s.day, 'EEE d MMM')} · ${range(s.slot, a.prefs.h24)}',
-          style: label,
-        ),
-        trailing: Icon(
-          s == null ? Icons.add : Icons.chevron_right,
-          color: teal,
-        ),
-        onTap: () => open(
-          context,
-          s == null ? Editor(today, initial: kind) : DayPage(s.day),
-        ),
-      );
-    }
-
-    return Scaffold(
-      body: SafeArea(
-        child: ListView(
-          padding: inset,
-          children: [
-            Row(
+      ],
+    );
+    final greeting = now.hour < 12
+        ? 'buenos días'
+        : now.hour < 19
+        ? 'buenas tardes'
+        : 'buenas noches';
+    final empty = a.onDay(today).isEmpty;
+    final linkStyle = AppTypography.style(
+      12,
+      FontWeight.w600,
+      AppColors.primary,
+    );
+    return AppScaffold(
+      title: 'Hola, $greeting',
+      subtitle: fmt(today, "EEEE, d 'de' MMMM"),
+      action: GlassIconButton(
+        AppIcons.bell,
+        'Recordatorios',
+        () => open(context, const PrefsPage(2)),
+      ),
+      children: [
+        UpcomingShiftCard(a, next.firstOrNull, today),
+        if (empty) ...[gap, actions],
+        const SizedBox(height: 10),
+        InkWell(
+          onTap: () => context.go('/calendario'),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            child: Row(
               children: [
-                Container(
-                  decoration: BoxDecoration(
-                    color: teal,
-                    borderRadius: BorderRadius.circular(11),
-                  ),
-                  padding: const EdgeInsets.all(7),
-                  child: const Icon(
-                    Icons.calendar_month_rounded,
-                    color: Colors.white,
-                    size: 22,
-                  ),
-                ),
-                const SizedBox(width: 10),
-                const Text(
-                  'Turnia',
-                  style: TextStyle(
-                    fontSize: 28,
-                    letterSpacing: -1,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                const Spacer(),
-                IconButton(
-                  tooltip: 'Ir a hoy',
-                  onPressed: () => open(context, DayPage(today)),
-                  icon: const Icon(Icons.today_outlined, color: teal),
+                Expanded(flex: 13, child: Text('Esta semana', style: heading)),
+                Expanded(
+                  flex: 7,
+                  child: Text('Ver calendario', style: linkStyle),
                 ),
               ],
             ),
-            gap,
-            Text(fmt(today, "EEEE d 'de' MMMM"), style: heading),
-            gap,
-            Panel(
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    children: [
-                      const Expanded(
-                        child: Text(
-                          'Esta semana',
-                          style: TextStyle(
-                            color: Color(0xffc4eee7),
-                            fontWeight: FontWeight.w500,
-                          ),
-                        ),
-                      ),
-                      Text(
-                        '${fmt(week, 'd MMM')} – ${fmt(plus(week, 6), 'd MMM')}',
-                        style: const TextStyle(
-                          color: Colors.white70,
-                          fontSize: 12,
-                        ),
-                      ),
-                    ],
-                  ),
-                  small,
-                  Wrap(
-                    crossAxisAlignment: WrapCrossAlignment.center,
-                    spacing: 12,
-                    children: [
-                      Text(
-                        hours(current.total((s) => s.minutes)),
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.w700,
-                          fontSize: 32,
-                          letterSpacing: -1,
-                        ),
-                      ),
-                      Text(
-                        '${current.length} jornadas',
-                        style: const TextStyle(color: Colors.white),
-                      ),
-                    ],
-                  ),
-                  gap,
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      for (int i = 0; i < 7; i++)
-                        _Day(
-                          plus(week, i),
-                          i == today.weekday - 1,
-                          a.onDay(plus(week, i)),
-                        ),
-                    ],
-                  ),
-                ],
-              ),
-              color: const Color(0xff075b57),
-              padding: const EdgeInsets.all(18),
-            ),
-            gap,
-            Row(
-              children: [
+          ),
+        ),
+        GlassPanel(
+          grouped: true,
+          effect: AppGlassEffects.week,
+          padding: const EdgeInsets.fromLTRB(13.5, 10, 13.5, 8),
+          child: Row(
+            children: [
+              for (var i = 0; i < 7; i++)
                 Expanded(
-                  child: FilledButton.icon(
-                    onPressed: () => open(context, Editor(today)),
-                    icon: const Icon(Icons.add),
-                    label: const Text('Registrar'),
+                  child: _WeekDayCell(
+                    plus(week, i),
+                    a.onDay(plus(week, i)),
+                    i == today.weekday - 1,
                   ),
                 ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: () => open(context, Planner(today)),
-                    icon: const Icon(Icons.date_range_outlined, size: 20),
-                    label: const Text('Planificar'),
-                  ),
-                ),
-              ],
-            ),
-            const Section('Hoy'),
-            DayList(today),
-            const Section('Próximas jornadas'),
-            Panel(
-              Column(
-                children: [
-                  upcoming(
-                    next.where((s) => !s.extra).firstOrNull,
-                    Kind.normal,
-                  ),
-                  const Divider(height: 1),
-                  upcoming(next.where((s) => s.extra).firstOrNull, Kind.extra),
-                ],
-              ),
-              padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 4),
-            ),
-            Section(
-              monthName(today),
-              action: TextButton(
-                onPressed: () => open(context, ShiftsPage(initial: today)),
-                child: const Text('Ver turnos'),
-              ),
-            ),
-            Panel(
-              Column(
-                children: [
-                  DataLine('Turnos realizados', '${period.done.length}'),
-                  DataLine('Pendientes', '${period.pending.length}'),
-                  const Divider(),
-                  DataLine(
-                    'Ingresos generados',
-                    money(period.generated, a.prefs),
-                    bold: true,
-                  ),
-                ],
-              ),
-            ),
-            const Section('Próximo pago estimado'),
-            if (pay == null)
-              const Empty(
-                'Sin cobros pendientes.',
-                icon: Icons.payments_outlined,
-              )
-            else
-              Panel(
-                Column(
+            ],
+          ),
+        ),
+        InkWell(
+          onTap: () => open(context, DayPage(today)),
+          child: const Section('Jornadas de hoy'),
+        ),
+        DayList(today),
+        const SizedBox(height: 12),
+        Panel(
+          Row(
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    DataLine(
-                      monthName(pay.expected),
-                      money(pay.balance, a.prefs),
-                      bold: true,
+                    Text('Ingresos del mes', style: label),
+                    const SizedBox(height: 4),
+                    Text(
+                      money(period.generated, a.prefs),
+                      style: AppTypography.hero,
                     ),
-                    DataLine('Mes trabajado', monthName(pay.worked)),
                   ],
                 ),
-                onTap: () => open(context, PeriodDetails(pay.worked)),
               ),
+              Expanded(
+                child: Column(
+                  children: [
+                    Text(
+                      period.done.length == 1
+                          ? '1 turno realizado'
+                          : '${period.done.length} turnos realizados',
+                      style: AppTypography.caption,
+                      textAlign: TextAlign.center,
+                    ),
+                    small,
+                    Text('Ver ingresos', style: linkStyle),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 13),
+          onTap: () => context.go('/ingresos'),
+        ),
+        if (!empty) ...[const SizedBox(height: 28), actions],
+        const Section('Resumen semanal'),
+        Panel(
+          DataLine(
+            '${current.length} jornadas',
+            hours(current.total((s) => s.minutes)),
+            bold: true,
+          ),
+          onTap: () => context.go('/calendario'),
+        ),
+        const Section('Próximas jornadas'),
+        Panel(
+          Column(
+            children: [
+              for (final kind in [Kind.normal, Kind.extra])
+                Builder(
+                  builder: (context) {
+                    final s = next.where((s) => s.kind == kind).firstOrNull;
+                    return ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: kind.glyph.draw(size: 22, color: kind.color),
+                      title: Text(kind.title, style: AppTypography.body),
+                      subtitle: Text(
+                        s == null
+                            ? 'Sin programar'
+                            : '${fmt(s.day, 'EEE d MMM')} · ${range(s.slot, a.prefs.h24)}',
+                        style: label,
+                      ),
+                      trailing: (s == null ? AppIcons.plus : AppIcons.right)
+                          .draw(size: 18),
+                      onTap: () => open(
+                        context,
+                        s == null
+                            ? Editor(today, initial: kind)
+                            : DayPage(s.day),
+                      ),
+                    );
+                  },
+                ),
+            ],
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 4),
+        ),
+        Section(
+          monthName(today),
+          action: TextButton(
+            onPressed: () => open(context, ShiftsPage(initial: today)),
+            child: const Text('Ver turnos'),
+          ),
+        ),
+        Panel(
+          Column(
+            children: [
+              DataLine('Turnos realizados', '${period.done.length}'),
+              DataLine('Pendientes', '${period.pending.length}'),
+              DataLine(
+                'Ingresos generados',
+                money(period.generated, a.prefs),
+                bold: true,
+              ),
+            ],
+          ),
+        ),
+        const Section('Próximo pago estimado'),
+        if (pay == null)
+          const Empty('Sin cobros pendientes.')
+        else
+          Panel(
+            Column(
+              children: [
+                DataLine(
+                  monthName(pay.expected),
+                  money(pay.balance, a.prefs),
+                  bold: true,
+                ),
+                DataLine('Mes trabajado', monthName(pay.worked)),
+              ],
+            ),
+            onTap: () => open(context, PeriodDetails(pay.worked)),
+          ),
+      ],
+    );
+  }
+}
+
+class UpcomingShiftCard extends StatelessWidget {
+  final Agenda agenda;
+  final Shift? shift;
+  final DateTime today;
+  const UpcomingShiftCard(this.agenda, this.shift, this.today, {super.key});
+  @override
+  Widget build(BuildContext context) {
+    final s = shift;
+    final entries = agenda.onDay(s?.day ?? today);
+    return InkWell(
+      onTap: () => open(context, s == null ? Editor(today) : DayPage(s.day)),
+      child: GlassPanel(
+        grouped: true,
+        gradient: AppGradients.hero,
+        radius: AppRadius.hero,
+        minHeight: AppSpacing.heroHeight,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                const Flexible(
+                  child: StatusBadge(
+                    'PRÓXIMA JORNADA',
+                    Colors.white,
+                    foreground: AppColors.accent,
+                    horizontal: 13,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Padding(
+                  padding: const EdgeInsets.only(right: 7),
+                  child: (s?.kind.glyph ?? AppIcons.clock).draw(size: 29),
+                ),
+              ],
+            ),
+            small,
+            Text(
+              s?.kind.title ?? 'Sin próximas jornadas',
+              style: AppTypography.hero,
+            ),
+            small,
+            Text(
+              s == null
+                  ? 'Registrar jornada'
+                  : "${s.day == today ? 'Hoy' : fmt(s.day, 'EEE d MMM')}  ·  ${range(s.slot, agenda.prefs.h24)}",
+              style: AppTypography.highlight,
+            ),
+            const SizedBox(height: 6),
+            Text(
+              s == null
+                  ? 'Organiza tus horarios en el calendario.'
+                  : "${isDouble(entries) ? 'Doblaje · ' : ''}${hours(entries.total((e) => e.minutes))} programadas en el día",
+              style: AppTypography.caption,
+            ),
           ],
         ),
       ),
@@ -257,83 +285,182 @@ class _HomePageState extends ConsumerState<HomePage> {
   }
 }
 
-class _Day extends StatelessWidget {
-  final DateTime d;
-  final bool today;
-  final List<Shift> list;
-  const _Day(this.d, this.today, this.list);
+class _WeekDayCell extends StatelessWidget {
+  final DateTime day;
+  final List<Shift> entries;
+  final bool selected;
+  const _WeekDayCell(this.day, this.entries, this.selected);
   @override
-  Widget build(BuildContext context) {
-    final color = today ? teal : Colors.white;
-    return Expanded(
-      child: InkWell(
-        onTap: () => open(context, DayPage(d)),
-        child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 7),
-          decoration: BoxDecoration(
-            color: today ? Colors.white : null,
-            borderRadius: BorderRadius.circular(13),
+  Widget build(BuildContext context) => InkWell(
+    onTap: () => open(context, DayPage(day)),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 2.5),
+      child: Column(
+        children: [
+          Text('LMXJVSD'[day.weekday - 1], style: AppTypography.caption),
+          const SizedBox(height: 7),
+          SizedBox(
+            width: double.infinity,
+            height: 42,
+            child: CalendarDayCell(
+              day,
+              entries,
+              selected: selected,
+              strip: true,
+            ),
           ),
-          child: Column(
-            children: [
-              Text(
-                'LMXJVSD'[d.weekday - 1],
-                style: TextStyle(
-                  fontSize: 12,
-                  color: color.withValues(alpha: .8),
-                ),
-              ),
-              Text(
-                '${d.day}',
-                style: TextStyle(
-                  fontSize: 17,
-                  color: color,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Dot(
-                isDouble(list)
-                    ? orange
-                    : list.any((s) => s.active)
-                    ? today
-                          ? teal
-                          : const Color(0xff80edce)
-                    : Colors.transparent,
-                size: 5,
-              ),
-            ],
+          const SizedBox(height: 4),
+          Dot(
+            isDouble(entries) ? AppColors.doubleShift : Colors.transparent,
+            size: 6,
           ),
-        ),
+        ],
       ),
-    );
-  }
+    ),
+  );
 }
 
 class DayPage extends ConsumerWidget {
   final DateTime day;
   const DayPage(this.day, {super.key});
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) => Scaffold(
-    appBar: AppBar(title: const Text('Detalle del día')),
-    body: ListView(
-      padding: inset,
+  Widget build(BuildContext context, WidgetRef ref) {
+    final a = ref.watch(controllerProvider);
+    final entries = a.onDay(day);
+    final extra = entries.where((s) => s.extra && s.active);
+    final pending = extra.where((s) => s.status == Status.pending);
+    final notes = entries.where((s) => s.note.isNotEmpty);
+    void add() => open(context, Editor(day));
+    Future<void> select(
+      Iterable<Shift> list,
+      String title,
+      void Function(Shift) handle,
+    ) async {
+      final s = list.length == 1
+          ? list.single
+          : await actionSheet<Shift>(context, title, [
+              for (final v in list)
+                (
+                  v,
+                  '${v.kind.title} · ${range(v.slot, a.prefs.h24)} · ${v.status.title}',
+                  v.kind.glyph,
+                ),
+            ]);
+      if (s != null && context.mounted) handle(s);
+    }
+
+    Widget stat(String title, String value, TextStyle style) => Expanded(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(value, style: style),
+          small,
+          Text(title, style: AppTypography.caption),
+        ],
+      ),
+    );
+    return AppScaffold(
+      back: true,
+      navIndex: 1,
+      title: 'Detalle del día',
+      subtitle: fmt(day, "EEEE, d 'de' MMMM"),
+      action: GlassIconButton(AppIcons.plus, 'Registrar jornada', add),
+      footer: pending.isEmpty
+          ? null
+          : PrimaryButton(
+              'Marcar turno como realizado',
+              () => select(
+                pending,
+                'Marcar realizado',
+                (s) => setShiftStatus(context, ref, s, Status.done),
+              ),
+            ),
       children: [
-        Text(fmt(day, 'EEEE d MMMM y'), style: heading),
-        small,
-        Text(
-          '${hours(ref.watch(controllerProvider).onDay(day).total((s) => s.minutes))} programadas',
-          style: label,
+        if (isDouble(entries)) ...[
+          const Align(
+            alignment: Alignment.centerLeft,
+            child: SizedBox(width: 100, child: doubleBadge),
+          ),
+          gap,
+        ],
+        GlassPanel(
+          grouped: true,
+          minHeight: 103,
+          effect: AppGlassEffects.summary,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              stat(
+                'Horas programadas',
+                hours(entries.total((s) => s.minutes)),
+                AppTypography.title,
+              ),
+              const SizedBox(width: 14),
+              stat(
+                'Ingreso estimado',
+                money(extra.total((s) => s.rate), a.prefs),
+                AppTypography.style(26, FontWeight.w700, AppColors.accent),
+              ),
+            ],
+          ),
         ),
-        gap,
+        const Section('Jornadas'),
         DayList(day),
-        gap,
-        FilledButton.icon(
-          onPressed: () => open(context, Editor(day)),
-          icon: const Icon(Icons.add),
-          label: const Text('Registrar jornada'),
-        ),
+        if (entries.isEmpty) ...[
+          gap,
+          PrimaryButton('Registrar jornada', add),
+        ] else ...[
+          const SizedBox(height: 19),
+          GlassPanel(
+            grouped: true,
+            minHeight: 93,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Observaciones',
+                  style: AppTypography.style(13, FontWeight.w600),
+                ),
+                small,
+                if (notes.isEmpty)
+                  const Text('Sin observaciones.', style: label),
+                for (final s in notes)
+                  Text(
+                    notes.length == 1 ? s.note : '${s.kind.title} · ${s.note}',
+                    style: label,
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 19),
+          Row(
+            children: [
+              Expanded(
+                child: SecondaryButton(
+                  'Editar jornada',
+                  () => select(
+                    entries,
+                    'Editar jornada',
+                    (s) => open(context, Editor(day, existing: s)),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: SecondaryButton(
+                  'Mover turno',
+                  () => select(
+                    entries,
+                    'Mover turno',
+                    (s) => open(context, MovePage(s)),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ],
       ],
-    ),
-  );
+    );
+  }
 }

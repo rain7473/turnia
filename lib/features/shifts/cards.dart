@@ -2,165 +2,218 @@ import '../../ui/shared.dart';
 import 'editor.dart';
 export 'editor.dart';
 
+Future<bool> setShiftStatus(
+  BuildContext context,
+  WidgetRef ref,
+  Shift s,
+  Status status,
+) => save(
+  context,
+  ref,
+  (a, c) => a.update([s.edit(status: status)], confirmed: c),
+);
+
 class ShiftCard extends ConsumerWidget {
   final Shift s;
-  final bool showDay;
-  const ShiftCard(this.s, {super.key, this.showDay = false});
+  final bool showDay, quickAction;
+  const ShiftCard(
+    this.s, {
+    super.key,
+    this.showDay = false,
+    this.quickAction = false,
+  });
+
+  Future<void> _actions(
+    BuildContext context,
+    WidgetRef ref,
+    Preferences p,
+  ) async {
+    final action = await actionSheet<String>(
+      context,
+      s.kind.title,
+      [
+        ('edit', 'Editar', AppIcons.edit),
+        (
+          'move',
+          s.extra ? 'Mover o intercambiar' : 'Mover jornada',
+          AppIcons.move,
+        ),
+        if (s.status != Status.done)
+          ('done', 'Marcar realizado', AppIcons.check),
+        if (s.status != Status.pending)
+          ('pending', 'Volver a pendiente', AppIcons.repeat),
+        if (s.status != Status.cancelled)
+          ('cancelled', 'Cancelar jornada', AppIcons.x),
+        ('history', 'Ver historial', AppIcons.clock),
+        ('delete', 'Eliminar', AppIcons.trash),
+      ],
+      subtitle: [
+        '${fmt(s.day)} · ${range(s.slot, p.h24)}',
+        '${s.status.title} · ${hours(s.slot.minutes)}${s.extra ? ' · ${money(s.active ? s.rate : 0, p)}' : ''}',
+        if (s.note.isNotEmpty) s.note,
+      ].join('\n'),
+    );
+    if (!context.mounted || action == null) return;
+    switch (action) {
+      case 'edit':
+        await open(context, Editor(s.day, existing: s));
+      case 'move':
+        await open(context, MovePage(s));
+      case 'history':
+        await open(context, HistoryPage(s.id));
+      case 'delete':
+        if (await confirm(
+              context,
+              '¿Eliminar jornada?',
+              '${fmt(s.day)} · ${range(s.slot, p.h24)}',
+              ok: 'Eliminar',
+            ) &&
+            context.mounted) {
+          await save(
+            context,
+            ref,
+            (a, c) => a.update([], remove: {s.id}, confirmed: c),
+          );
+        }
+      default:
+        await setShiftStatus(context, ref, s, Status.values.byName(action));
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final a = ref.watch(controllerProvider);
-    final p = a.prefs;
-    final color = s.active ? s.kind.color : muted;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: Panel(
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                CircleAvatar(
-                  radius: 21,
-                  backgroundColor: color.withValues(alpha: .10),
-                  child: s.kind.glyph.draw(color: color, size: 21),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        showDay ? fmt(s.day, 'EEEE d MMM') : s.kind.title,
-                        style: const TextStyle(
-                          fontWeight: FontWeight.w700,
-                          fontSize: 16,
-                        ),
+    final p = ref.watch(controllerProvider.select((a) => a.prefs));
+    final color = switch (s.status) {
+      Status.done => AppColors.done,
+      Status.pending => AppColors.pending,
+      Status.cancelled => AppColors.danger,
+    };
+    final status = s.kind == Kind.normal
+        ? const ['Pendiente', 'Realizada', 'Cancelada'][s.status.index]
+        : s.status.title;
+    final time = range(s.slot, p.h24);
+    final wide =
+        MediaQuery.sizeOf(context).width >=
+        MediaQuery.textScalerOf(context).scale(13) * 26;
+    final trail = Text(
+      showDay ? compactMoney(s.active ? s.rate : 0, p) : status,
+      style: showDay
+          ? AppTypography.body
+          : AppTypography.status.copyWith(color: color),
+    );
+    return GlassPanel(
+      grouped: true,
+      radius: showDay ? AppRadius.panel : AppRadius.row,
+      effect: showDay ? AppGlassEffects.history : AppGlassEffects.row,
+      padding: EdgeInsets.zero,
+      child: InkWell(
+        onTap: () => _actions(context, ref, p),
+        child: Container(
+          constraints: BoxConstraints(
+            minHeight: showDay ? 59 : AppSpacing.rowHeight,
+          ),
+          padding: EdgeInsets.fromLTRB(showDay ? 8 : 12, 8, 16, 8),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Row(
+                children: [
+                  Container(
+                    width: showDay ? 45 : AppSpacing.iconTile,
+                    constraints: BoxConstraints(
+                      minHeight: showDay ? 43 : AppSpacing.iconTile,
+                    ),
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: s.active ? s.kind.tint : AppColors.off,
+                      borderRadius: BorderRadius.circular(
+                        showDay ? AppRadius.pill : AppRadius.tile,
                       ),
-                      Text(
-                        '${s.status.title} · ${hours(s.slot.minutes)}',
-                        style: label,
-                      ),
-                    ],
+                    ),
+                    child: showDay
+                        ? Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                '${s.day.day}',
+                                style: AppTypography.style(17, FontWeight.w700),
+                              ),
+                              FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: Text(
+                                  fmt(
+                                    s.day,
+                                    'MMM',
+                                  ).replaceAll('.', '').toUpperCase(),
+                                  style: AppTypography.style(
+                                    10,
+                                    FontWeight.w500,
+                                    muted,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          )
+                        : s.kind.glyph.draw(size: 23),
                   ),
-                ),
-                PopupMenuButton<String>(
-                  tooltip: 'Acciones',
-                  onSelected: (v) async {
-                    switch (v) {
-                      case 'edit':
-                        await open(context, Editor(s.day, existing: s));
-                      case 'move':
-                        await open(context, MovePage(s));
-                      case 'history':
-                        await open(context, HistoryPage(s.id));
-                      case 'delete':
-                        if (await confirm(
-                              context,
-                              '¿Eliminar jornada?',
-                              '${fmt(s.day)} · ${range(s.slot, p.h24)}',
-                              ok: 'Eliminar',
-                            ) &&
-                            context.mounted) {
-                          await save(
-                            context,
-                            ref,
-                            (a, c) =>
-                                a.update([], remove: {s.id}, confirmed: c),
-                          );
-                        }
-                      default:
-                        await save(
-                          context,
-                          ref,
-                          (a, c) => a.update([
-                            s.edit(status: Status.values.byName(v)),
-                          ], confirmed: c),
-                        );
-                    }
-                  },
-                  itemBuilder: (_) => [
-                    const PopupMenuItem(value: 'edit', child: Text('Editar')),
-                    PopupMenuItem(
-                      value: 'move',
-                      child: Text(
-                        s.extra ? 'Mover o intercambiar' : 'Mover jornada',
-                      ),
-                    ),
-                    for (final status in Status.values)
-                      if (status != s.status)
-                        PopupMenuItem(
-                          value: status.name,
-                          child: Text(
-                            [
-                              'Volver a pendiente',
-                              'Marcar realizado',
-                              'Cancelar jornada',
-                            ][status.index],
-                          ),
+                  const SizedBox(width: 13),
+                  Expanded(
+                    flex: wide ? 5 : 1,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          s.kind.title,
+                          style: showDay
+                              ? AppTypography.style(13, FontWeight.w600)
+                              : AppTypography.body,
                         ),
-                    const PopupMenuItem(
-                      value: 'history',
-                      child: Text('Ver historial'),
+                        SizedBox(height: showDay ? 5 : 6),
+                        Text(
+                          showDay ? '$time · $status' : time,
+                          style: showDay
+                              ? AppTypography.style(11, FontWeight.w500, color)
+                              : AppTypography.subtitle,
+                        ),
+                        if (!wide) ...[small, trail],
+                      ],
                     ),
-                    const PopupMenuItem(
-                      value: 'delete',
-                      child: Text(
-                        'Eliminar',
-                        style: TextStyle(color: Colors.red),
+                  ),
+                  if (wide) ...[
+                    const SizedBox(width: 4),
+                    Flexible(
+                      flex: 2,
+                      child: Align(
+                        alignment: Alignment.centerRight,
+                        child: Padding(
+                          padding: EdgeInsets.only(bottom: showDay ? 0 : 20),
+                          child: trail,
+                        ),
                       ),
                     ),
                   ],
-                ),
-              ],
-            ),
-            small,
-            Text(
-              range(s.slot, p.h24),
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
-            ),
-            if (s.note.isNotEmpty) ...[small, Text(s.note, style: label)],
-            if (s.extra)
-              Wrap(
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 12,
-                children: [
-                  Text(
-                    money(s.active ? s.rate : 0, p),
-                    style: const TextStyle(
-                      color: teal,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  if (s.active)
-                    TextButton.icon(
-                      onPressed: () => save(
-                        context,
-                        ref,
-                        (a, c) => a.update([
-                          s.edit(
-                            status: s.status == Status.pending
-                                ? Status.done
-                                : Status.pending,
-                          ),
-                        ], confirmed: c),
-                      ),
-                      icon: Icon(
-                        s.status == Status.pending
-                            ? Icons.check_circle_outline
-                            : Icons.undo,
-                        size: 18,
-                      ),
-                      label: Text(
-                        s.status == Status.pending
-                            ? 'Marcar realizado'
-                            : 'Revertir',
-                      ),
-                    ),
                 ],
               ),
-          ],
+              if (quickAction && s.extra && s.active)
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: TextButton(
+                    onPressed: () => setShiftStatus(
+                      context,
+                      ref,
+                      s,
+                      s.status == Status.done ? Status.pending : Status.done,
+                    ),
+                    child: Text(
+                      s.status == Status.pending
+                          ? 'Marcar realizado'
+                          : 'Revertir',
+                    ),
+                  ),
+                ),
+            ],
+          ),
         ),
-        onTap: () => open(context, Editor(s.day, existing: s)),
       ),
     );
   }
@@ -175,41 +228,39 @@ class HistoryPage extends ConsumerWidget {
     Widget description(Shift v) => Text(
       '${fmt(v.day)} · ${range(v.slot, a.prefs.h24)}\n${v.kind.title} · ${v.status.title}${v.extra ? ' · ${money(v.rate, a.prefs)}' : ''}${v.note.isEmpty ? '' : '\n${v.note}'}',
     );
-    return Scaffold(
-      appBar: AppBar(title: const Text('Historial de cambios')),
-      body: ListView(
-        padding: inset,
-        children: [
-          for (final c in a.history.reversed.where((v) => v.shiftId == id)) ...[
-            Text(
-              fmt(
-                c.time.toLocal(),
-                a.prefs.h24 ? 'd MMM y · HH:mm' : 'd MMM y · h:mm a',
-              ),
-              style: label,
+    return AppScaffold(
+      back: true,
+      title: 'Historial de cambios',
+      children: [
+        for (final c in a.history.reversed.where((v) => v.shiftId == id)) ...[
+          Text(
+            fmt(
+              c.time.toLocal(),
+              a.prefs.h24 ? 'd MMM y · HH:mm' : 'd MMM y · h:mm a',
             ),
-            small,
-            Panel(
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (c.before != null) ...[
-                    description(c.before!),
-                    const Icon(Icons.arrow_downward, color: teal, size: 18),
-                  ] else
-                    const Text('Registro inicial', style: label),
-                  if (c.after != null) description(c.after!),
-                  if (c.reason.isNotEmpty) ...[
-                    small,
-                    Text(c.reason, style: label),
-                  ],
+            style: label,
+          ),
+          small,
+          Panel(
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (c.before != null) ...[
+                  description(c.before!),
+                  AppIcons.chevronDown.draw(color: teal, size: 18),
+                ] else
+                  const Text('Registro inicial', style: label),
+                if (c.after != null) description(c.after!),
+                if (c.reason.isNotEmpty) ...[
+                  small,
+                  Text(c.reason, style: label),
                 ],
-              ),
+              ],
             ),
-            gap,
-          ],
+          ),
+          gap,
         ],
-      ),
+      ],
     );
   }
 }
@@ -223,22 +274,15 @@ class DayList extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (isDouble(list))
-          const Padding(
-            padding: EdgeInsets.only(bottom: 10),
-            child: Row(
-              children: [
-                Dot(orange, size: 10),
-                Text(
-                  '  Doblaje',
-                  style: TextStyle(color: orange, fontWeight: FontWeight.bold),
-                ),
-              ],
-            ),
-          ),
         if (list.isEmpty) const Empty('Sin jornadas para este día.'),
-        for (final s in list) ShiftCard(s),
+        for (final s in list) ...[if (s != list.first) small, ShiftCard(s)],
       ],
     );
   }
 }
+
+const doubleBadge = StatusBadge(
+  'Doblaje',
+  AppColors.doubleShift,
+  foreground: AppColors.orange,
+);
