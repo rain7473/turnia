@@ -78,3 +78,7 @@ Al restaurar se comprueban versión, suma SHA-256, tipos, fechas, importes, dupl
 - `integration_test/agenda_test.dart` ejecuta en Android un doblaje, un turno realizado, un pago parcial y una reapertura y restauración de SQLite en un archivo de prueba. Usa un emulador desechable, ya que Flutter puede sustituir o desinstalar la app de prueba.
 - Para verificar también la cola nativa de avisos, añade `--dart-define=TEST_ANDROID_ALERTS=true` al comando de integración y concede el permiso POST_NOTIFICATIONS al paquete `dev.turnia.turnia` en el emulador de prueba al instalarse. Esta variante compara las solicitudes antes y después de mover y cancelar un turno. La prueba no simula la entrega bajo todas las políticas de batería de fabricantes.
 
+
+## Sistema visual en desarrollo
+
+La [guía del sistema visual](docs/design-system.md) reúne los valores verificados en Figma, los límites de la comparación y las capturas de Android. Para revisar el muestrario utiliza `flutter run --debug -t lib/design_preview.dart` en un emulador de desarrollo. El punto de entrada habitual sigue siendo `lib/main.dart`.
