@@ -1,0 +1,11 @@
+# Registro de la fase 2
+
+## Auditoría de partida
+
+- Estado inicial limpio en 41ab3a4. La vista previa usa Inter, tokens y SVG locales. La aplicación aún usa el tema verde y la barra Material.
+- Se recuperaron las dimensiones de los doce marcos y las cuatro referencias de detalle. Estadísticas corresponde a 9:434. Sin llamadas nuevas a Figma.
+- Contratos que se conservan: cinco ramas indexadas, formularios sobre el navegador raíz, controlador Riverpod, transacciones Drift y prueba de integración del flujo de cobro.
+
+## A · Sistema visual
+
+Se completaron el tema de producción, los colores semánticos, los iconos complementarios, los estados de los controles y la duración reducida para accesibilidad. Se conserva la base de cristal original. Las tres pruebas de la vista previa pasaron a 320, 390 y 480 puntos con escalas de 200 %, 100 % y 130 %. El lector SVG indica que omite feFlood y feBlend. El desenfoque de las auras lo aplica Flutter.

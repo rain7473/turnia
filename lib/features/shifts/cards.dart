@@ -22,7 +22,7 @@ class ShiftCard extends ConsumerWidget {
                 CircleAvatar(
                   radius: 21,
                   backgroundColor: color.withValues(alpha: .10),
-                  child: Icon(s.kind.icon, color: color, size: 21),
+                  child: s.kind.glyph.draw(color: color, size: 21),
                 ),
                 const SizedBox(width: 12),
                 Expanded(

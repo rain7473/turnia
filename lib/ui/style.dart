@@ -3,87 +3,36 @@ import 'package:intl/intl.dart';
 import 'material.dart';
 import '../core/agenda.dart';
 
-const teal = Color(0xff006d67),
-    ink = Color(0xff142f39),
-    muted = Color(0xff516970),
-    paper = Color(0xfff4f7f8),
-    line = Color(0xffdde7e8),
-    orange = Color(0xffc75b03),
-    blue = Color(0xff2266cd);
-const inset = EdgeInsets.fromLTRB(18, 12, 18, 32),
+import 'design/tokens.dart';
+
+const teal = AppColors.primary,
+    ink = AppColors.ink,
+    muted = AppColors.muted,
+    paper = AppColors.modal,
+    line = AppColors.grid,
+    orange = AppColors.orange,
+    blue = AppColors.pending;
+const inset = EdgeInsets.fromLTRB(22, 16, 22, 32),
     gap = SizedBox(height: 14),
     small = SizedBox(height: 8);
 const heading = TextStyle(
+  fontFamily: 'Inter',
   fontSize: 18,
-  fontWeight: FontWeight.w700,
+  fontWeight: FontWeight.w600,
+  height: 1.2,
   color: ink,
-  letterSpacing: -.35,
+  letterSpacing: 0,
 );
 const label = TextStyle(
+  fontFamily: 'Inter',
   fontSize: 13,
-  color: muted,
   fontWeight: FontWeight.w500,
+  height: 1.2,
+  color: muted,
+  letterSpacing: 0,
 );
-const radius = BorderRadius.all(Radius.circular(20));
-ThemeData get turniaTheme {
-  final colors = ColorScheme.fromSeed(seedColor: teal).copyWith(
-    primary: teal,
-    surface: Colors.white,
-    onSurface: ink,
-    onSurfaceVariant: muted,
-    outlineVariant: line,
-  );
-  final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(14));
-  return ThemeData(
-    useMaterial3: true,
-    colorScheme: colors,
-    scaffoldBackgroundColor: paper,
-    appBarTheme: const AppBarTheme(
-      backgroundColor: paper,
-      surfaceTintColor: Colors.transparent,
-      centerTitle: false,
-      titleTextStyle: TextStyle(
-        fontSize: 25,
-        color: ink,
-        fontWeight: FontWeight.w700,
-        letterSpacing: -.8,
-      ),
-    ),
-    navigationBarTheme: NavigationBarThemeData(
-      backgroundColor: Colors.white,
-      indicatorColor: const Color(0xffcef1e8),
-      height: 72,
-      labelTextStyle: WidgetStateProperty.all(
-        const TextStyle(
-          fontSize: 11.5,
-          fontWeight: FontWeight.w600,
-          color: ink,
-        ),
-      ),
-    ),
-    filledButtonTheme: FilledButtonThemeData(
-      style: FilledButton.styleFrom(
-        minimumSize: const Size(44, 50),
-        shape: shape,
-      ),
-    ),
-    outlinedButtonTheme: OutlinedButtonThemeData(
-      style: OutlinedButton.styleFrom(
-        minimumSize: const Size(44, 50),
-        shape: shape,
-      ),
-    ),
-    inputDecorationTheme: InputDecorationTheme(
-      filled: true,
-      fillColor: Colors.white,
-      border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
-      enabledBorder: OutlineInputBorder(
-        borderSide: const BorderSide(color: line),
-        borderRadius: BorderRadius.circular(14),
-      ),
-    ),
-  );
-}
+const radius = BorderRadius.all(Radius.circular(AppRadius.panel));
+ThemeData get turniaTheme => AppTheme.light;
 
 extension KindStyle on Kind {
   String get title => [
@@ -93,19 +42,26 @@ extension KindStyle on Kind {
     'Incapacidad',
     'Día libre',
   ][index];
-  Color get color => [
-    const Color(0xff168451),
-    blue,
-    const Color(0xff8345c6),
-    const Color(0xffc33142),
-    const Color(0xff687384),
+  Color get color => const [
+    AppColors.normalMark,
+    AppColors.extraMark,
+    AppColors.vacationText,
+    AppColors.danger,
+    AppColors.offMark,
   ][index];
-  IconData get icon => [
-    Icons.work_outline_rounded,
-    Icons.more_time_rounded,
-    Icons.beach_access_outlined,
-    Icons.medical_services_outlined,
-    Icons.weekend_outlined,
+  Color get tint => const [
+    AppColors.normal,
+    AppColors.extra,
+    AppColors.purple,
+    AppColors.red,
+    AppColors.off,
+  ][index];
+  AppIcons get glyph => const [
+    AppIcons.sun,
+    AppIcons.clock,
+    AppIcons.umbrella,
+    AppIcons.heart,
+    AppIcons.moon,
   ][index];
 }
 
@@ -134,7 +90,13 @@ String clock(int v, bool h24) => DateFormat(
 String range(Slot s, bool h24) =>
     '${clock(s.start, h24)} – ${clock(s.end, h24)}${s.overnight ? ' (+1 día)' : ''}';
 String money(int v, Preferences prefs) => NumberFormat.currency(
-  locale: 'es_PA',
-  symbol: '${prefs.currency} ',
+  locale: 'en_US',
+  symbol: prefs.currency == 'USD' ? r'$' : '${prefs.currency} ',
   decimalDigits: 2,
 ).format(v / 100);
+String compactMoney(int v, Preferences prefs) {
+  final formatted = money(v, prefs);
+  return formatted.endsWith('.00')
+      ? formatted.substring(0, formatted.length - 3)
+      : formatted;
+}

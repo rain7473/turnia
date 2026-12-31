@@ -48,7 +48,7 @@ class _HomePageState extends ConsumerState<HomePage> {
         contentPadding: EdgeInsets.zero,
         leading: CircleAvatar(
           backgroundColor: color.withValues(alpha: .09),
-          child: Icon(kind.icon, color: color, size: 21),
+          child: kind.glyph.draw(color: color, size: 21),
         ),
         title: Text(
           kind == Kind.normal

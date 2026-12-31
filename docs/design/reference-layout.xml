@@ -1,0 +1,969 @@
+<frames>
+<frame id="4:6" name="Inicio" x="36" y="154" width="390" height="844">
+    <ellipse id="4:7" name="Lavender aura" x="112" y="-85" width="370" height="300" />
+    <ellipse id="4:8" name="Ice aura" x="-133" y="214" width="280" height="380" />
+    <ellipse id="4:9" name="Peach aura" x="105" y="559" width="350" height="260" />
+    <text id="4:10" name="9:41" x="27" y="17" width="27" height="16" />
+    <text id="4:11" name="●●●   ▰" x="302" y="17" width="54" height="14" />
+    <text id="5:29" name="Hola, buenos días" x="22" y="69" width="346" height="36" />
+    <text id="5:30" name="Miércoles, 30 de diciembre" x="22" y="111" width="346" height="15.600000381469727" />
+    <frame id="5:31" name="Acción / bell" x="326" y="63" width="42" height="42">
+      <instance id="5:32" name="Icon / bell" x="11" y="11" width="20" height="20" />
+    </frame>
+    <frame id="5:34" name="Próxima jornada" x="22" y="143" width="346" height="146">
+      <frame id="5:35" name="PRÓXIMA JORNADA" x="16" y="16" width="135" height="25">
+        <text id="5:36" name="PRÓXIMA JORNADA" x="13.5" y="6" width="108" height="13" />
+      </frame>
+      <instance id="5:37" name="Icon / clock" x="294" y="18" width="29" height="29" />
+      <text id="5:39" name="Turno adicional" x="16" y="53" width="181" height="29" />
+      <text id="5:40" name="Hoy  ·  15:00 – 23:00" x="16" y="90" width="157" height="19" />
+      <text id="5:41" name="Doblaje · 16 h programadas en el día" x="16" y="116" width="207" height="14" />
+    </frame>
+    <text id="5:42" name="Esta semana" x="22" y="309" width="111" height="22" />
+    <text id="5:43" name="Ver calendario" x="248" y="312" width="84" height="14" />
+    <frame id="5:44" name="Semana actual" x="22" y="340" width="346" height="91">
+      <text id="5:45" name="L" x="16" y="10" width="40" height="14.399999618530273" />
+      <frame id="5:46" name="28" x="16" y="31" width="40" height="42">
+        <text id="5:47" name="28" x="10.5" y="12" width="19" height="18" />
+      </frame>
+      <text id="5:48" name="M" x="61" y="10" width="40" height="14.399999618530273" />
+      <frame id="5:49" name="29" x="61" y="31" width="40" height="42">
+        <text id="5:50" name="29" x="10" y="12" width="20" height="18" />
+      </frame>
+      <text id="5:51" name="X" x="106" y="10" width="40" height="14.399999618530273" />
+      <frame id="5:52" name="30" x="106" y="31" width="40" height="42">
+        <text id="5:53" name="30" x="10" y="12" width="20" height="18" />
+      </frame>
+      <ellipse id="5:54" name="Doblaje" x="123" y="77" width="6" height="6" />
+      <text id="5:55" name="J" x="151" y="10" width="40" height="14.399999618530273" />
+      <frame id="5:56" name="31" x="151" y="31" width="40" height="42">
+        <text id="5:57" name="31" x="11.5" y="12" width="17" height="18" />
+      </frame>
+      <text id="5:58" name="V" x="196" y="10" width="40" height="14.399999618530273" />
+      <frame id="5:59" name="1" x="196" y="31" width="40" height="42">
+        <text id="5:60" name="1" x="16" y="12" width="8" height="18" />
+      </frame>
+      <text id="5:61" name="S" x="241" y="10" width="40" height="14.399999618530273" />
+      <frame id="5:62" name="2" x="241" y="31" width="40" height="42">
+        <text id="5:63" name="2" x="15" y="12" width="10" height="18" />
+      </frame>
+      <text id="5:64" name="D" x="286" y="10" width="40" height="14.399999618530273" />
+      <frame id="5:65" name="3" x="286" y="31" width="40" height="42">
+        <text id="5:66" name="3" x="15" y="12" width="10" height="18" />
+      </frame>
+    </frame>
+    <text id="5:67" name="Jornadas de hoy" x="22" y="451" width="144" height="22" />
+    <instance id="5:68" name="Jornada / Normal" x="22" y="482" width="346" height="76" />
+    <instance id="5:75" name="Jornada / Turno" x="22" y="566" width="346" height="76" />
+    <frame id="5:82" name="Resumen de ingresos" x="22" y="654" width="346" height="75">
+      <text id="5:83" name="Ingresos del mes" x="16" y="12" width="106" height="16" />
+      <text id="5:84" name="$600.00" x="16" y="32" width="104" height="29" />
+      <text id="5:85" name="6 turnos realizados" x="185" y="18" width="110" height="14" />
+      <text id="5:86" name="Ver ingresos" x="218" y="40" width="73" height="14" />
+    </frame>
+    <instance id="5:87" name="Navegación / Inicio" x="20" y="756" width="350" height="68" />
+</frame>
+<frame id="4:13" name="Calendario mensual" x="478" y="154" width="390" height="844">
+    <ellipse id="4:14" name="Lavender aura" x="112" y="-85" width="370" height="300" />
+    <ellipse id="4:15" name="Ice aura" x="-133" y="214" width="280" height="380" />
+    <ellipse id="4:16" name="Peach aura" x="105" y="559" width="350" height="260" />
+    <text id="4:17" name="9:41" x="27" y="17" width="27" height="16" />
+    <text id="4:18" name="●●●   ▰" x="302" y="17" width="54" height="14" />
+    <text id="5:108" name="Calendario" x="22" y="69" width="346" height="36" />
+    <text id="5:109" name="Organiza tus jornadas" x="22" y="111" width="346" height="15.600000381469727" />
+    <frame id="5:110" name="Acción / plus" x="326" y="65" width="42" height="42">
+      <instance id="5:111" name="Icon / plus" x="11" y="11" width="20" height="20" />
+    </frame>
+    <frame id="5:113" name="Selector" x="22" y="143" width="346" height="42">
+      <frame id="5:114" name="Semana" x="4" y="4" width="169" height="34">
+        <text id="5:115" name="Semana" x="61" y="10" width="47" height="14" />
+      </frame>
+      <frame id="5:116" name="Mes" x="173" y="4" width="169" height="34">
+        <text id="5:117" name="Mes" x="72" y="10" width="25" height="14" />
+      </frame>
+    </frame>
+    <frame id="5:118" name="Calendario / Diciembre 2026" x="22" y="199" width="346" height="326">
+      <text id="5:119" name="Diciembre 2026" x="17" y="17" width="132" height="20" />
+      <instance id="5:120" name="Icon / left" x="272" y="19" width="18" height="18" />
+      <instance id="5:122" name="Icon / right" x="312" y="19" width="18" height="18" />
+      <text id="5:124" name="L" x="15" y="55" width="42" height="13.199999809265137" />
+      <text id="5:125" name="M" x="60" y="55" width="42" height="13.199999809265137" />
+      <text id="5:126" name="X" x="105" y="55" width="42" height="13.199999809265137" />
+      <text id="5:127" name="J" x="150" y="55" width="42" height="13.199999809265137" />
+      <text id="5:128" name="V" x="195" y="55" width="42" height="13.199999809265137" />
+      <text id="5:129" name="S" x="240" y="55" width="42" height="13.199999809265137" />
+      <text id="5:130" name="D" x="285" y="55" width="42" height="13.199999809265137" />
+      <frame id="5:131" name="1" x="61" y="77" width="40" height="39">
+        <text id="5:132" name="1" x="16.5" y="11.5" width="7" height="16" />
+      </frame>
+      <frame id="5:133" name="2" x="106" y="77" width="40" height="39">
+        <text id="5:134" name="2" x="16" y="11.5" width="8" height="16" />
+      </frame>
+      <frame id="5:135" name="3" x="151" y="77" width="40" height="39">
+        <text id="5:136" name="3" x="15.5" y="11.5" width="9" height="16" />
+      </frame>
+      <frame id="5:137" name="4" x="196" y="77" width="40" height="39">
+        <text id="5:138" name="4" x="15.5" y="11.5" width="9" height="16" />
+      </frame>
+      <frame id="5:139" name="5" x="241" y="77" width="40" height="39">
+        <text id="5:140" name="5" x="15.5" y="11.5" width="9" height="16" />
+      </frame>
+      <frame id="5:141" name="6" x="286" y="77" width="40" height="39">
+        <text id="5:142" name="6" x="15.5" y="11.5" width="9" height="16" />
+      </frame>
+      <frame id="5:143" name="7" x="16" y="120" width="40" height="39">
+        <text id="5:144" name="7" x="16" y="11.5" width="8" height="16" />
+      </frame>
+      <frame id="5:145" name="8" x="61" y="120" width="40" height="39">
+        <text id="5:146" name="8" x="15.5" y="11.5" width="9" height="16" />
+      </frame>
+      <frame id="5:147" name="9" x="106" y="120" width="40" height="39">
+        <text id="5:148" name="9" x="15.5" y="11.5" width="9" height="16" />
+      </frame>
+      <frame id="5:149" name="10" x="151" y="120" width="40" height="39">
+        <text id="5:150" name="10" x="12.5" y="11.5" width="15" height="16" />
+      </frame>
+      <frame id="5:151" name="11" x="196" y="120" width="40" height="39">
+        <text id="5:152" name="11" x="13.5" y="11.5" width="13" height="16" />
+      </frame>
+      <frame id="5:153" name="12" x="241" y="120" width="40" height="39">
+        <text id="5:154" name="12" x="12.5" y="11.5" width="15" height="16" />
+      </frame>
+      <frame id="5:155" name="13" x="286" y="120" width="40" height="39">
+        <text id="5:156" name="13" x="12.5" y="11.5" width="15" height="16" />
+      </frame>
+      <frame id="5:157" name="14" x="16" y="163" width="40" height="39">
+        <text id="5:158" name="14" x="12.5" y="11.5" width="15" height="16" />
+      </frame>
+      <frame id="5:159" name="15" x="61" y="163" width="40" height="39">
+        <text id="5:160" name="15" x="12.5" y="11.5" width="15" height="16" />
+      </frame>
+      <frame id="5:161" name="16" x="106" y="163" width="40" height="39">
+        <text id="5:162" name="16" x="12.5" y="11.5" width="15" height="16" />
+      </frame>
+      <frame id="5:163" name="17" x="151" y="163" width="40" height="39">
+        <text id="5:164" name="17" x="13" y="11.5" width="14" height="16" />
+      </frame>
+      <frame id="5:165" name="18" x="196" y="163" width="40" height="39">
+        <text id="5:166" name="18" x="12.5" y="11.5" width="15" height="16" />
+      </frame>
+      <frame id="5:167" name="19" x="241" y="163" width="40" height="39">
+        <text id="5:168" name="19" x="12.5" y="11.5" width="15" height="16" />
+      </frame>
+      <frame id="5:169" name="20" x="286" y="163" width="40" height="39">
+        <text id="5:170" name="20" x="11.5" y="11.5" width="17" height="16" />
+      </frame>
+      <frame id="5:171" name="21" x="16" y="206" width="40" height="39">
+        <text id="5:172" name="21" x="12.5" y="11.5" width="15" height="16" />
+      </frame>
+      <frame id="5:173" name="22" x="61" y="206" width="40" height="39">
+        <text id="5:174" name="22" x="12" y="11.5" width="16" height="16" />
+      </frame>
+      <frame id="5:175" name="23" x="106" y="206" width="40" height="39">
+        <text id="5:176" name="23" x="11.5" y="11.5" width="17" height="16" />
+      </frame>
+      <frame id="5:177" name="24" x="151" y="206" width="40" height="39">
+        <text id="5:178" name="24" x="11.5" y="11.5" width="17" height="16" />
+      </frame>
+      <frame id="5:179" name="25" x="196" y="206" width="40" height="39">
+        <text id="5:180" name="25" x="11.5" y="11.5" width="17" height="16" />
+      </frame>
+      <frame id="5:181" name="26" x="241" y="206" width="40" height="39">
+        <text id="5:182" name="26" x="11.5" y="11.5" width="17" height="16" />
+      </frame>
+      <frame id="5:183" name="27" x="286" y="206" width="40" height="39">
+        <text id="5:184" name="27" x="12" y="11.5" width="16" height="16" />
+      </frame>
+      <frame id="5:185" name="28" x="16" y="249" width="40" height="39">
+        <text id="5:186" name="28" x="11.5" y="11.5" width="17" height="16" />
+      </frame>
+      <frame id="5:187" name="29" x="61" y="249" width="40" height="39">
+        <text id="5:188" name="29" x="11.5" y="11.5" width="17" height="16" />
+      </frame>
+      <frame id="5:189" name="30" x="106" y="249" width="40" height="39">
+        <text id="5:190" name="30" x="6.5" y="11.5" width="17" height="16" />
+        <ellipse id="5:191" name="Doblaje" x="28.5" y="17" width="5" height="5" />
+      </frame>
+      <frame id="5:192" name="31" x="151" y="249" width="40" height="39">
+        <text id="5:193" name="31" x="12.5" y="11.5" width="15" height="16" />
+      </frame>
+    </frame>
+    <ellipse id="5:194" name="Estado" x="22" y="538" width="8" height="8" />
+    <text id="5:195" name="Normal" x="34" y="534" width="38" height="13" />
+    <ellipse id="5:196" name="Estado" x="109" y="538" width="8" height="8" />
+    <text id="5:197" name="Turno" x="121" y="534" width="31" height="13" />
+    <ellipse id="5:198" name="Estado" x="196" y="538" width="8" height="8" />
+    <text id="5:199" name="Doblaje" x="208" y="534" width="40" height="13" />
+    <ellipse id="5:200" name="Estado" x="283" y="538" width="8" height="8" />
+    <text id="5:201" name="Libre" x="295" y="534" width="27" height="13" />
+    <text id="5:202" name="Miércoles 30" x="22" y="567" width="114" height="22" />
+    <frame id="5:203" name="Doblaje" x="276" y="564" width="92" height="25">
+      <text id="5:204" name="Doblaje" x="25.5" y="6" width="41" height="13" />
+    </frame>
+    <instance id="5:205" name="Jornada / Normal" x="22" y="599" width="346" height="76" />
+    <instance id="5:212" name="Jornada / Turno" x="22" y="675" width="346" height="76" />
+    <instance id="5:219" name="Navegación / Calendario" x="20" y="756" width="350" height="68" />
+</frame>
+<frame id="4:20" name="Calendario semanal" x="920" y="154" width="390" height="844">
+    <ellipse id="4:21" name="Lavender aura" x="112" y="-85" width="370" height="300" />
+    <ellipse id="4:22" name="Ice aura" x="-133" y="214" width="280" height="380" />
+    <ellipse id="4:23" name="Peach aura" x="105" y="559" width="350" height="260" />
+    <text id="4:24" name="9:41" x="27" y="17" width="27" height="16" />
+    <text id="4:25" name="●●●   ▰" x="302" y="17" width="54" height="14" />
+    <text id="5:240" name="Calendario" x="22" y="69" width="346" height="36" />
+    <text id="5:241" name="28 dic. – 3 ene." x="22" y="111" width="346" height="15.600000381469727" />
+    <frame id="5:242" name="Acción / plus" x="326" y="65" width="42" height="42">
+      <instance id="5:243" name="Icon / plus" x="11" y="11" width="20" height="20" />
+    </frame>
+    <frame id="5:245" name="Selector" x="22" y="143" width="346" height="42">
+      <frame id="5:246" name="Semana" x="4" y="4" width="169" height="34">
+        <text id="5:247" name="Semana" x="61" y="10" width="47" height="14" />
+      </frame>
+      <frame id="5:248" name="Mes" x="173" y="4" width="169" height="34">
+        <text id="5:249" name="Mes" x="72" y="10" width="25" height="14" />
+      </frame>
+    </frame>
+    <frame id="5:250" name="Resumen semanal" x="22" y="196" width="346" height="45">
+      <frame id="5:251" name="32 h normal" x="0" y="3.5" width="111" height="38">
+        <text id="5:252" name="32 h normal" x="21" y="12" width="69" height="14" />
+      </frame>
+      <frame id="5:253" name="16 h turno" x="117" y="3.5" width="111" height="38">
+        <text id="5:254" name="16 h turno" x="26" y="12" width="59" height="14" />
+      </frame>
+      <frame id="5:255" name="48 h total" x="234" y="3.5" width="111" height="38">
+        <text id="5:256" name="48 h total" x="27.5" y="12" width="56" height="14" />
+      </frame>
+    </frame>
+    <frame id="5:257" name="Lun" x="22" y="239" width="346" height="61">
+      <text id="5:258" name="Lun" x="8" y="11" width="44" height="13.199999809265137" />
+      <text id="5:259" name="28" x="8" y="27" width="44" height="21.600000381469727" />
+      <frame id="5:260" name="Jornada" x="60" y="9" width="244" height="42">
+        <text id="5:261" name="Normal" x="10" y="6" width="39" height="13" />
+        <text id="5:262" name="07:00 – 15:00" x="10" y="22" width="65" height="12" />
+      </frame>
+      <instance id="5:263" name="Icon / right" x="320" y="23" width="16" height="16" />
+    </frame>
+    <frame id="5:265" name="Mar" x="22" y="303" width="346" height="61">
+      <text id="5:266" name="Mar" x="8" y="11" width="44" height="13.199999809265137" />
+      <text id="5:267" name="29" x="8" y="27" width="44" height="21.600000381469727" />
+      <frame id="5:268" name="Jornada" x="60" y="9" width="244" height="42">
+        <text id="5:269" name="Normal" x="10" y="6" width="39" height="13" />
+        <text id="5:270" name="07:00 – 15:00" x="10" y="22" width="65" height="12" />
+      </frame>
+      <instance id="5:271" name="Icon / right" x="320" y="23" width="16" height="16" />
+    </frame>
+    <frame id="5:273" name="Mié" x="22" y="367" width="346" height="61">
+      <text id="5:274" name="Mié" x="8" y="11" width="44" height="13.199999809265137" />
+      <text id="5:275" name="30" x="8" y="27" width="44" height="21.600000381469727" />
+      <frame id="5:276" name="Jornada" x="60" y="9" width="129" height="42">
+        <text id="5:277" name="Normal" x="10" y="6" width="39" height="13" />
+        <text id="5:278" name="07:00 – 15:00" x="10" y="22" width="65" height="12" />
+      </frame>
+      <frame id="5:279" name="Turno adicional" x="194" y="9" width="106" height="42">
+        <text id="5:280" name="Turno" x="8" y="6" width="31" height="13" />
+        <text id="5:281" name="15:00 – 23:00" x="8" y="22" width="66" height="12" />
+      </frame>
+      <instance id="5:282" name="Icon / right" x="320" y="23" width="16" height="16" />
+    </frame>
+    <frame id="5:284" name="Jue" x="22" y="431" width="346" height="61">
+      <text id="5:285" name="Jue" x="8" y="11" width="44" height="13.199999809265137" />
+      <text id="5:286" name="31" x="8" y="27" width="44" height="21.600000381469727" />
+      <frame id="5:287" name="Jornada" x="60" y="9" width="244" height="42">
+        <text id="5:288" name="Normal" x="10" y="6" width="39" height="13" />
+        <text id="5:289" name="07:00 – 15:00" x="10" y="22" width="65" height="12" />
+      </frame>
+      <instance id="5:290" name="Icon / right" x="320" y="23" width="16" height="16" />
+    </frame>
+    <frame id="5:292" name="Vie" x="22" y="495" width="346" height="61">
+      <text id="5:293" name="Vie" x="8" y="11" width="44" height="13.199999809265137" />
+      <text id="5:294" name="1" x="8" y="27" width="44" height="21.600000381469727" />
+      <text id="5:295" name="Libre" x="70" y="21" width="34" height="17" />
+      <instance id="5:296" name="Icon / right" x="320" y="23" width="16" height="16" />
+    </frame>
+    <frame id="5:298" name="Sáb" x="22" y="559" width="346" height="61">
+      <text id="5:299" name="Sáb" x="8" y="11" width="44" height="13.199999809265137" />
+      <text id="5:300" name="2" x="8" y="27" width="44" height="21.600000381469727" />
+      <frame id="5:301" name="Jornada" x="60" y="9" width="244" height="42">
+        <text id="5:302" name="Turno" x="10" y="6" width="31" height="13" />
+        <text id="5:303" name="15:00 – 23:00" x="10" y="22" width="66" height="12" />
+      </frame>
+      <instance id="5:304" name="Icon / right" x="320" y="23" width="16" height="16" />
+    </frame>
+    <frame id="5:306" name="Dom" x="22" y="623" width="346" height="61">
+      <text id="5:307" name="Dom" x="8" y="11" width="44" height="13.199999809265137" />
+      <text id="5:308" name="3" x="8" y="27" width="44" height="21.600000381469727" />
+      <text id="5:309" name="Libre" x="70" y="21" width="34" height="17" />
+      <instance id="5:310" name="Icon / right" x="320" y="23" width="16" height="16" />
+    </frame>
+    <frame id="5:312" name="Planificar semana" x="22" y="699" width="346" height="41">
+      <text id="5:313" name="Planificar semana" x="112.5" y="12" width="121" height="17" />
+    </frame>
+    <instance id="5:314" name="Navegación / Calendario" x="20" y="756" width="350" height="68" />
+</frame>
+<frame id="4:27" name="Detalle del día" x="1362" y="154" width="390" height="844">
+    <ellipse id="4:28" name="Lavender aura" x="112" y="-85" width="370" height="300" />
+    <ellipse id="4:29" name="Ice aura" x="-133" y="214" width="280" height="380" />
+    <ellipse id="4:30" name="Peach aura" x="105" y="559" width="350" height="260" />
+    <text id="4:31" name="9:41" x="27" y="17" width="27" height="16" />
+    <text id="4:32" name="●●●   ▰" x="302" y="17" width="54" height="14" />
+    <frame id="5:335" name="Acción / left" x="22" y="58" width="42" height="42">
+      <instance id="5:336" name="Icon / left" x="11" y="11" width="20" height="20" />
+    </frame>
+    <text id="5:338" name="Detalle del día" x="77" y="63" width="286" height="31.200000762939453" />
+    <text id="5:339" name="Miércoles, 30 de diciembre" x="77" y="100" width="286" height="15.600000381469727" />
+    <frame id="5:340" name="Doblaje" x="22" y="137" width="100" height="25">
+      <text id="5:341" name="Doblaje" x="29.5" y="6" width="41" height="13" />
+    </frame>
+    <frame id="5:342" name="Horas programadas" x="22" y="175" width="346" height="103">
+      <text id="5:343" name="16 h" x="18" y="16" width="63" height="37" />
+      <text id="5:344" name="Horas programadas" x="18" y="60" width="114" height="14" />
+      <text id="5:345" name="$100.00" x="191" y="19" width="112" height="32" />
+      <text id="5:346" name="Ingreso estimado" x="191" y="60" width="100" height="14" />
+    </frame>
+    <text id="5:347" name="Jornadas" x="22" y="299" width="82" height="22" />
+    <instance id="5:348" name="Jornada / Normal" x="22" y="331" width="346" height="76" />
+    <instance id="5:355" name="Jornada / Turno" x="22" y="415" width="346" height="76" />
+    <frame id="5:362" name="Observaciones" x="22" y="510" width="346" height="93">
+      <text id="5:363" name="Observaciones" x="15" y="14" width="95" height="16" />
+      <text id="5:364" name="Turno de reemplazo de una compañera." x="15" y="39" width="316" height="16.799999237060547" />
+    </frame>
+    <frame id="5:365" name="Acciones" x="22" y="622" width="346" height="49">
+      <frame id="5:366" name="Editar jornada" x="0" y="0" width="168" height="49">
+        <text id="5:367" name="Editar jornada" x="40" y="16.5" width="88" height="16" />
+      </frame>
+      <frame id="5:368" name="Mover turno" x="178" y="0" width="168" height="49">
+        <text id="5:369" name="Mover turno" x="45.5" y="16.5" width="77" height="16" />
+      </frame>
+    </frame>
+    <frame id="5:370" name="Marcar turno como realizado" x="22" y="689" width="346" height="49">
+      <text id="5:371" name="Marcar turno como realizado" x="68.5" y="15.5" width="209" height="18" />
+    </frame>
+    <frame id="5:372" name="Acción / plus" x="326" y="58" width="42" height="42">
+      <instance id="5:373" name="Icon / plus" x="11" y="11" width="20" height="20" />
+    </frame>
+    <instance id="5:375" name="Navegación / Calendario" x="20" y="756" width="350" height="68" />
+</frame>
+<frame id="4:34" name="Registrar jornada" x="36" y="1054" width="390" height="844">
+    <ellipse id="4:35" name="Lavender aura" x="112" y="-85" width="370" height="300" />
+    <ellipse id="4:36" name="Ice aura" x="-133" y="214" width="280" height="380" />
+    <ellipse id="4:37" name="Peach aura" x="105" y="559" width="350" height="260" />
+    <text id="4:38" name="9:41" x="27" y="17" width="27" height="16" />
+    <text id="4:39" name="●●●   ▰" x="302" y="17" width="54" height="14" />
+    <frame id="7:212" name="Acción / left" x="22" y="58" width="42" height="42">
+      <instance id="7:213" name="Icon / left" x="11" y="11" width="20" height="20" />
+    </frame>
+    <text id="7:215" name="Nueva jornada" x="77" y="63" width="286" height="31.200000762939453" />
+    <text id="7:216" name="Miércoles, 30 de diciembre" x="77" y="100" width="286" height="15.600000381469727" />
+    <text id="7:217" name="Tipo de jornada" x="22" y="137" width="98" height="16" />
+    <frame id="7:218" name="Selector" x="22" y="161" width="346" height="42">
+      <frame id="7:219" name="Normal" x="4" y="4" width="169" height="34">
+        <text id="7:220" name="Normal" x="63.5" y="10" width="42" height="14" />
+      </frame>
+      <frame id="7:221" name="Turno adicional" x="173" y="4" width="169" height="34">
+        <text id="7:222" name="Turno adicional" x="40" y="10" width="89" height="14" />
+      </frame>
+    </frame>
+    <text id="7:223" name="Entrada" x="22" y="223" width="45" height="14" />
+    <frame id="7:224" name="Entrada / Campo" x="22" y="245" width="165" height="51">
+      <text id="7:225" name="15:00" x="14" y="15" width="42" height="18" />
+    </frame>
+    <text id="7:226" name="Salida" x="203" y="223" width="35" height="14" />
+    <frame id="7:227" name="Salida / Campo" x="203" y="245" width="165" height="51">
+      <text id="7:228" name="23:00" x="14" y="15" width="44" height="18" />
+    </frame>
+    <frame id="7:229" name="Duración" x="22" y="306" width="346" height="54">
+      <instance id="7:230" name="Icon / clock" x="15" y="16" width="20" height="20" />
+      <text id="7:232" name="Duración programada" x="45" y="19" width="135" height="16" />
+      <text id="7:233" name="8 h" x="298" y="17" width="26" height="20" />
+    </frame>
+    <text id="7:234" name="Finaliza al día siguiente" x="22" y="384" width="250" height="16.799999237060547" />
+    <frame id="7:235" name="Finaliza al día siguiente / Toggle" x="292" y="380" width="43" height="25" />
+    <text id="7:237" name="Estado" x="22" y="429" width="44" height="16" />
+    <frame id="7:238" name="Selector" x="22" y="453" width="346" height="42">
+      <frame id="7:239" name="Pendiente" x="4" y="4" width="169" height="34">
+        <text id="7:240" name="Pendiente" x="55" y="10" width="59" height="14" />
+      </frame>
+      <frame id="7:241" name="Realizado" x="173" y="4" width="169" height="34">
+        <text id="7:242" name="Realizado" x="56.5" y="10" width="56" height="14" />
+      </frame>
+    </frame>
+    <text id="7:243" name="Observaciones" x="22" y="515" width="95" height="16" />
+    <frame id="7:244" name="Observaciones opcionales" x="22" y="538" width="346" height="93">
+      <text id="7:245" name="Añadir una observación (opcional)" x="15" y="16" width="313" height="16.799999237060547" />
+    </frame>
+    <frame id="7:246" name="Doblaje detectado" x="22" y="647" width="346" height="66">
+      <text id="7:247" name="Doblaje detectado" x="15" y="10" width="125" height="17" />
+      <text id="7:248" name="Ya tienes una jornada normal este día." x="15" y="34" width="218" height="14" />
+    </frame>
+    <frame id="7:249" name="Guardar jornada" x="22" y="750" width="346" height="49">
+      <text id="7:250" name="Guardar jornada" x="114" y="15.5" width="118" height="18" />
+    </frame>
+</frame>
+<frame id="4:41" name="Planificador semanal" x="478" y="1054" width="390" height="844">
+    <ellipse id="4:42" name="Lavender aura" x="112" y="-85" width="370" height="300" />
+    <ellipse id="4:43" name="Ice aura" x="-133" y="214" width="280" height="380" />
+    <ellipse id="4:44" name="Peach aura" x="105" y="559" width="350" height="260" />
+    <text id="4:45" name="9:41" x="27" y="17" width="27" height="16" />
+    <text id="4:46" name="●●●   ▰" x="302" y="17" width="54" height="14" />
+    <frame id="7:251" name="Acción / left" x="22" y="58" width="42" height="42">
+      <instance id="7:252" name="Icon / left" x="11" y="11" width="20" height="20" />
+    </frame>
+    <text id="7:254" name="Planificar semana" x="77" y="63" width="286" height="31.200000762939453" />
+    <text id="7:255" name="28 dic. – 3 ene." x="77" y="100" width="286" height="15.600000381469727" />
+    <frame id="7:256" name="Acción / repeat" x="326" y="58" width="42" height="42">
+      <instance id="7:257" name="Icon / repeat" x="11" y="11" width="20" height="20" />
+    </frame>
+    <frame id="7:259" name="Plantilla" x="22" y="134" width="346" height="67">
+      <text id="7:260" name="Horario habitual" x="14" y="13" width="101" height="16" />
+      <text id="7:261" name="Normal 07:00–15:00  ·  Turno 15:00–23:00" x="14" y="36" width="220" height="13" />
+      <instance id="7:262" name="Icon / right" x="312" y="25" width="17" height="17" />
+    </frame>
+    <text id="7:264" name="Día" x="30" y="220" width="19" height="14" />
+    <text id="7:265" name="Normal" x="110" y="220" width="102" height="14.399999618530273" />
+    <text id="7:266" name="Turno" x="220" y="220" width="102" height="14.399999618530273" />
+    <frame id="7:267" name="Lun 28" x="22" y="244" width="346" height="52">
+      <text id="7:268" name="Lun 28" x="12" y="17" width="47" height="17" />
+      <frame id="7:269" name="✓  8 h" x="94" y="9" width="98" height="34">
+        <text id="7:270" name="✓  8 h" x="31.5" y="10" width="35" height="14" />
+      </frame>
+      <frame id="7:271" name="—" x="200" y="9" width="98" height="34">
+        <text id="7:272" name="—" x="43" y="10" width="12" height="14" />
+      </frame>
+    </frame>
+    <frame id="7:273" name="Mar 29" x="22" y="303" width="346" height="52">
+      <text id="7:274" name="Mar 29" x="12" y="17" width="48" height="17" />
+      <frame id="7:275" name="✓  8 h" x="94" y="9" width="98" height="34">
+        <text id="7:276" name="✓  8 h" x="31.5" y="10" width="35" height="14" />
+      </frame>
+      <frame id="7:277" name="—" x="200" y="9" width="98" height="34">
+        <text id="7:278" name="—" x="43" y="10" width="12" height="14" />
+      </frame>
+    </frame>
+    <frame id="7:279" name="Mié 30" x="22" y="362" width="346" height="52">
+      <text id="7:280" name="Mié 30" x="12" y="17" width="47" height="17" />
+      <frame id="7:281" name="✓  8 h" x="94" y="9" width="98" height="34">
+        <text id="7:282" name="✓  8 h" x="31.5" y="10" width="35" height="14" />
+      </frame>
+      <frame id="7:283" name="✓  8 h" x="200" y="9" width="98" height="34">
+        <text id="7:284" name="✓  8 h" x="31.5" y="10" width="35" height="14" />
+      </frame>
+      <ellipse id="7:285" name="Doblaje" x="328" y="22" width="7" height="7" />
+    </frame>
+    <frame id="7:286" name="Jue 31" x="22" y="421" width="346" height="52">
+      <text id="7:287" name="Jue 31" x="12" y="17" width="44" height="17" />
+      <frame id="7:288" name="✓  8 h" x="94" y="9" width="98" height="34">
+        <text id="7:289" name="✓  8 h" x="31.5" y="10" width="35" height="14" />
+      </frame>
+      <frame id="7:290" name="—" x="200" y="9" width="98" height="34">
+        <text id="7:291" name="—" x="43" y="10" width="12" height="14" />
+      </frame>
+    </frame>
+    <frame id="7:292" name="Vie 1" x="22" y="480" width="346" height="52">
+      <text id="7:293" name="Vie 1" x="12" y="17" width="33" height="17" />
+      <frame id="7:294" name="—" x="94" y="9" width="98" height="34">
+        <text id="7:295" name="—" x="43" y="10" width="12" height="14" />
+      </frame>
+      <frame id="7:296" name="—" x="200" y="9" width="98" height="34">
+        <text id="7:297" name="—" x="43" y="10" width="12" height="14" />
+      </frame>
+    </frame>
+    <frame id="7:298" name="Sáb 2" x="22" y="539" width="346" height="52">
+      <text id="7:299" name="Sáb 2" x="12" y="17" width="39" height="17" />
+      <frame id="7:300" name="—" x="94" y="9" width="98" height="34">
+        <text id="7:301" name="—" x="43" y="10" width="12" height="14" />
+      </frame>
+      <frame id="7:302" name="✓  8 h" x="200" y="9" width="98" height="34">
+        <text id="7:303" name="✓  8 h" x="31.5" y="10" width="35" height="14" />
+      </frame>
+    </frame>
+    <frame id="7:304" name="Dom 3" x="22" y="598" width="346" height="52">
+      <text id="7:305" name="Dom 3" x="12" y="17" width="44" height="17" />
+      <frame id="7:306" name="—" x="94" y="9" width="98" height="34">
+        <text id="7:307" name="—" x="43" y="10" width="12" height="14" />
+      </frame>
+      <frame id="7:308" name="—" x="200" y="9" width="98" height="34">
+        <text id="7:309" name="—" x="43" y="10" width="12" height="14" />
+      </frame>
+    </frame>
+    <frame id="7:310" name="Total semanal" x="22" y="668" width="346" height="52">
+      <text id="7:311" name="4 normales · 2 turnos" x="15" y="17" width="132" height="16" />
+      <text id="7:312" name="48 h" x="286" y="14" width="38" height="20" />
+    </frame>
+    <frame id="7:313" name="Guardar semana" x="22" y="749" width="346" height="49">
+      <text id="7:314" name="Guardar semana" x="113" y="15.5" width="120" height="18" />
+    </frame>
+</frame>
+<frame id="4:48" name="Mover turno" x="920" y="1054" width="390" height="844">
+    <ellipse id="4:49" name="Lavender aura" x="112" y="-85" width="370" height="300" />
+    <ellipse id="4:50" name="Ice aura" x="-133" y="214" width="280" height="380" />
+    <ellipse id="4:51" name="Peach aura" x="105" y="559" width="350" height="260" />
+    <text id="4:52" name="9:41" x="27" y="17" width="27" height="16" />
+    <text id="4:53" name="●●●   ▰" x="302" y="17" width="54" height="14" />
+    <frame id="7:315" name="Acción / left" x="22" y="58" width="42" height="42">
+      <instance id="7:316" name="Icon / left" x="11" y="11" width="20" height="20" />
+    </frame>
+    <text id="7:318" name="Mover turno" x="77" y="63" width="286" height="31.200000762939453" />
+    <text id="7:319" name="Selecciona la fecha y el horario nuevos" x="77" y="100" width="286" height="15.600000381469727" />
+    <frame id="7:320" name="Turno original" x="22" y="134" width="346" height="76">
+      <text id="7:321" name="Turno adicional" x="15" y="12" width="112" height="18" />
+      <text id="7:322" name="Mié 30 dic. · 15:00 – 23:00" x="15" y="40" width="164" height="16" />
+      <instance id="7:323" name="Icon / repeat" x="302" y="25" width="24" height="24" />
+    </frame>
+    <text id="7:325" name="Nueva fecha" x="22" y="229" width="79" height="16" />
+    <frame id="7:326" name="Calendario / Diciembre 2026" x="22" y="254" width="346" height="267">
+      <text id="7:327" name="Diciembre 2026" x="17" y="17" width="132" height="20" />
+      <instance id="7:328" name="Icon / left" x="272" y="19" width="18" height="18" />
+      <instance id="7:330" name="Icon / right" x="312" y="19" width="18" height="18" />
+      <text id="7:332" name="L" x="15" y="55" width="42" height="13.199999809265137" />
+      <text id="7:333" name="M" x="60" y="55" width="42" height="13.199999809265137" />
+      <text id="7:334" name="X" x="105" y="55" width="42" height="13.199999809265137" />
+      <text id="7:335" name="J" x="150" y="55" width="42" height="13.199999809265137" />
+      <text id="7:336" name="V" x="195" y="55" width="42" height="13.199999809265137" />
+      <text id="7:337" name="S" x="240" y="55" width="42" height="13.199999809265137" />
+      <text id="7:338" name="D" x="285" y="55" width="42" height="13.199999809265137" />
+      <frame id="7:339" name="1" x="61" y="77" width="40" height="29">
+        <text id="7:340" name="1" x="16.5" y="6.5" width="7" height="16" />
+      </frame>
+      <frame id="7:341" name="2" x="106" y="77" width="40" height="29">
+        <text id="7:342" name="2" x="16" y="6.5" width="8" height="16" />
+      </frame>
+      <frame id="7:343" name="3" x="151" y="77" width="40" height="29">
+        <text id="7:344" name="3" x="15.5" y="6.5" width="9" height="16" />
+      </frame>
+      <frame id="7:345" name="4" x="196" y="77" width="40" height="29">
+        <text id="7:346" name="4" x="15.5" y="6.5" width="9" height="16" />
+      </frame>
+      <frame id="7:347" name="5" x="241" y="77" width="40" height="29">
+        <text id="7:348" name="5" x="15.5" y="6.5" width="9" height="16" />
+      </frame>
+      <frame id="7:349" name="6" x="286" y="77" width="40" height="29">
+        <text id="7:350" name="6" x="15.5" y="6.5" width="9" height="16" />
+      </frame>
+      <frame id="7:351" name="7" x="16" y="112" width="40" height="29">
+        <text id="7:352" name="7" x="16" y="6.5" width="8" height="16" />
+      </frame>
+      <frame id="7:353" name="8" x="61" y="112" width="40" height="29">
+        <text id="7:354" name="8" x="15.5" y="6.5" width="9" height="16" />
+      </frame>
+      <frame id="7:355" name="9" x="106" y="112" width="40" height="29">
+        <text id="7:356" name="9" x="15.5" y="6.5" width="9" height="16" />
+      </frame>
+      <frame id="7:357" name="10" x="151" y="112" width="40" height="29">
+        <text id="7:358" name="10" x="12.5" y="6.5" width="15" height="16" />
+      </frame>
+      <frame id="7:359" name="11" x="196" y="112" width="40" height="29">
+        <text id="7:360" name="11" x="13.5" y="6.5" width="13" height="16" />
+      </frame>
+      <frame id="7:361" name="12" x="241" y="112" width="40" height="29">
+        <text id="7:362" name="12" x="12.5" y="6.5" width="15" height="16" />
+      </frame>
+      <frame id="7:363" name="13" x="286" y="112" width="40" height="29">
+        <text id="7:364" name="13" x="12.5" y="6.5" width="15" height="16" />
+      </frame>
+      <frame id="7:365" name="14" x="16" y="147" width="40" height="29">
+        <text id="7:366" name="14" x="12.5" y="6.5" width="15" height="16" />
+      </frame>
+      <frame id="7:367" name="15" x="61" y="147" width="40" height="29">
+        <text id="7:368" name="15" x="12.5" y="6.5" width="15" height="16" />
+      </frame>
+      <frame id="7:369" name="16" x="106" y="147" width="40" height="29">
+        <text id="7:370" name="16" x="12.5" y="6.5" width="15" height="16" />
+      </frame>
+      <frame id="7:371" name="17" x="151" y="147" width="40" height="29">
+        <text id="7:372" name="17" x="13" y="6.5" width="14" height="16" />
+      </frame>
+      <frame id="7:373" name="18" x="196" y="147" width="40" height="29">
+        <text id="7:374" name="18" x="12.5" y="6.5" width="15" height="16" />
+      </frame>
+      <frame id="7:375" name="19" x="241" y="147" width="40" height="29">
+        <text id="7:376" name="19" x="12.5" y="6.5" width="15" height="16" />
+      </frame>
+      <frame id="7:377" name="20" x="286" y="147" width="40" height="29">
+        <text id="7:378" name="20" x="11.5" y="6.5" width="17" height="16" />
+      </frame>
+      <frame id="7:379" name="21" x="16" y="182" width="40" height="29">
+        <text id="7:380" name="21" x="12.5" y="6.5" width="15" height="16" />
+      </frame>
+      <frame id="7:381" name="22" x="61" y="182" width="40" height="29">
+        <text id="7:382" name="22" x="12" y="6.5" width="16" height="16" />
+      </frame>
+      <frame id="7:383" name="23" x="106" y="182" width="40" height="29">
+        <text id="7:384" name="23" x="11.5" y="6.5" width="17" height="16" />
+      </frame>
+      <frame id="7:385" name="24" x="151" y="182" width="40" height="29">
+        <text id="7:386" name="24" x="11.5" y="6.5" width="17" height="16" />
+      </frame>
+      <frame id="7:387" name="25" x="196" y="182" width="40" height="29">
+        <text id="7:388" name="25" x="11.5" y="6.5" width="17" height="16" />
+      </frame>
+      <frame id="7:389" name="26" x="241" y="182" width="40" height="29">
+        <text id="7:390" name="26" x="11.5" y="6.5" width="17" height="16" />
+      </frame>
+      <frame id="7:391" name="27" x="286" y="182" width="40" height="29">
+        <text id="7:392" name="27" x="12" y="6.5" width="16" height="16" />
+      </frame>
+      <frame id="7:393" name="28" x="16" y="217" width="40" height="29">
+        <text id="7:394" name="28" x="11.5" y="6.5" width="17" height="16" />
+      </frame>
+      <frame id="7:395" name="29" x="61" y="217" width="40" height="29">
+        <text id="7:396" name="29" x="11.5" y="6.5" width="17" height="16" />
+      </frame>
+      <frame id="7:397" name="30" x="106" y="217" width="40" height="29">
+        <text id="7:398" name="30" x="11.5" y="6.5" width="17" height="16" />
+      </frame>
+      <frame id="7:399" name="31" x="151" y="217" width="40" height="29">
+        <text id="7:400" name="31" x="7.5" y="6.5" width="15" height="16" />
+        <ellipse id="7:401" name="Doblaje" x="27.5" y="12" width="5" height="5" />
+      </frame>
+    </frame>
+    <text id="7:402" name="Entrada" x="22" y="539" width="45" height="14" />
+    <frame id="7:403" name="Entrada / Campo" x="22" y="561" width="165" height="51">
+      <text id="7:404" name="15:00" x="14" y="15" width="42" height="18" />
+    </frame>
+    <text id="7:405" name="Salida" x="203" y="539" width="35" height="14" />
+    <frame id="7:406" name="Salida / Campo" x="203" y="561" width="165" height="51">
+      <text id="7:407" name="23:00" x="14" y="15" width="44" height="18" />
+    </frame>
+    <frame id="7:408" name="Observación opcional" x="22" y="624" width="346" height="57">
+      <text id="7:409" name="Motivo del cambio (opcional)" x="15" y="18" width="314" height="15.600000381469727" />
+    </frame>
+    <text id="7:410" name="Se actualizarán el calendario y los recordatorios." x="22" y="696" width="346" height="14.399999618530273" />
+    <frame id="7:411" name="Confirmar cambio" x="22" y="749" width="346" height="49">
+      <text id="7:412" name="Confirmar cambio" x="108" y="15.5" width="130" height="18" />
+    </frame>
+</frame>
+<frame id="4:55" name="Historial de turnos" x="1362" y="1054" width="390" height="844">
+    <ellipse id="4:56" name="Lavender aura" x="112" y="-85" width="370" height="300" />
+    <ellipse id="4:57" name="Ice aura" x="-133" y="214" width="280" height="380" />
+    <ellipse id="4:58" name="Peach aura" x="105" y="559" width="350" height="260" />
+    <text id="4:59" name="9:41" x="27" y="17" width="27" height="16" />
+    <text id="4:60" name="●●●   ▰" x="302" y="17" width="54" height="14" />
+    <text id="7:413" name="Mis turnos" x="22" y="69" width="346" height="36" />
+    <text id="7:414" name="Consulta y gestiona tus turnos" x="22" y="111" width="346" height="15.600000381469727" />
+    <frame id="7:415" name="Acción / plus" x="326" y="63" width="42" height="42">
+      <instance id="7:416" name="Icon / plus" x="11" y="11" width="20" height="20" />
+    </frame>
+    <frame id="7:418" name="Selector" x="22" y="142" width="346" height="42">
+      <frame id="7:419" name="Realizados" x="4" y="4" width="112.66666412353516" height="34">
+        <text id="7:420" name="Realizados" x="24.333332061767578" y="10" width="64" height="14" />
+      </frame>
+      <frame id="7:421" name="Pendientes" x="116.66666412353516" y="4" width="112.66666412353516" height="34">
+        <text id="7:422" name="Pendientes" x="23.833332061767578" y="10" width="65" height="14" />
+      </frame>
+      <frame id="7:423" name="Todos" x="229.3333282470703" y="4" width="112.66666412353516" height="34">
+        <text id="7:424" name="Todos" x="38.33333206176758" y="10" width="36" height="14" />
+      </frame>
+    </frame>
+    <frame id="7:425" name="Mes seleccionado" x="22" y="196" width="346" height="49">
+      <instance id="7:426" name="Icon / left" x="15" y="16" width="18" height="18" />
+      <text id="7:428" name="Diciembre 2026" x="47" y="15" width="252" height="18" />
+      <instance id="7:429" name="Icon / right" x="313" y="16" width="18" height="18" />
+    </frame>
+    <frame id="7:431" name="Total del período" x="22" y="257" width="346" height="73">
+      <text id="7:432" name="6 turnos realizados" x="15" y="13" width="130" height="17" />
+      <text id="7:433" name="48 horas" x="15" y="38" width="56" height="16" />
+      <text id="7:434" name="$600" x="250" y="22" width="65" height="29" />
+    </frame>
+    <frame id="7:435" name="Turno 3" x="22" y="345" width="346" height="59">
+      <frame id="7:436" name="Fecha" x="8" y="8" width="45" height="43">
+        <text id="7:437" name="3" x="0" y="4" width="45" height="20.399999618530273" />
+        <text id="7:438" name="DIC" x="0" y="25" width="45" height="12" />
+      </frame>
+      <text id="7:439" name="Turno adicional" x="66" y="10" width="97" height="16" />
+      <text id="7:440" name="15:00 – 23:00 · Realizado" x="66" y="32" width="132" height="13" />
+      <text id="7:441" name="$100" x="263" y="20" width="66" height="18" />
+    </frame>
+    <frame id="7:442" name="Turno 8" x="22" y="410" width="346" height="59">
+      <frame id="7:443" name="Fecha" x="8" y="8" width="45" height="43">
+        <text id="7:444" name="8" x="0" y="4" width="45" height="20.399999618530273" />
+        <text id="7:445" name="DIC" x="0" y="25" width="45" height="12" />
+      </frame>
+      <text id="7:446" name="Turno adicional" x="66" y="10" width="97" height="16" />
+      <text id="7:447" name="15:00 – 23:00 · Realizado" x="66" y="32" width="132" height="13" />
+      <text id="7:448" name="$100" x="263" y="20" width="66" height="18" />
+    </frame>
+    <frame id="7:449" name="Turno 12" x="22" y="475" width="346" height="59">
+      <frame id="7:450" name="Fecha" x="8" y="8" width="45" height="43">
+        <text id="7:451" name="12" x="0" y="4" width="45" height="20.399999618530273" />
+        <text id="7:452" name="DIC" x="0" y="25" width="45" height="12" />
+      </frame>
+      <text id="7:453" name="Turno adicional" x="66" y="10" width="97" height="16" />
+      <text id="7:454" name="15:00 – 23:00 · Realizado" x="66" y="32" width="132" height="13" />
+      <text id="7:455" name="$100" x="263" y="20" width="66" height="18" />
+    </frame>
+    <frame id="7:456" name="Turno 17" x="22" y="540" width="346" height="59">
+      <frame id="7:457" name="Fecha" x="8" y="8" width="45" height="43">
+        <text id="7:458" name="17" x="0" y="4" width="45" height="20.399999618530273" />
+        <text id="7:459" name="DIC" x="0" y="25" width="45" height="12" />
+      </frame>
+      <text id="7:460" name="Turno adicional" x="66" y="10" width="97" height="16" />
+      <text id="7:461" name="15:00 – 23:00 · Realizado" x="66" y="32" width="132" height="13" />
+      <text id="7:462" name="$100" x="263" y="20" width="66" height="18" />
+    </frame>
+    <frame id="7:463" name="Turno 22" x="22" y="605" width="346" height="59">
+      <frame id="7:464" name="Fecha" x="8" y="8" width="45" height="43">
+        <text id="7:465" name="22" x="0" y="4" width="45" height="20.399999618530273" />
+        <text id="7:466" name="DIC" x="0" y="25" width="45" height="12" />
+      </frame>
+      <text id="7:467" name="Turno adicional" x="66" y="10" width="97" height="16" />
+      <text id="7:468" name="15:00 – 23:00 · Realizado" x="66" y="32" width="132" height="13" />
+      <text id="7:469" name="$100" x="263" y="20" width="66" height="18" />
+    </frame>
+    <frame id="7:470" name="Turno 27" x="22" y="670" width="346" height="59">
+      <frame id="7:471" name="Fecha" x="8" y="8" width="45" height="43">
+        <text id="7:472" name="27" x="0" y="4" width="45" height="20.399999618530273" />
+        <text id="7:473" name="DIC" x="0" y="25" width="45" height="12" />
+      </frame>
+      <text id="7:474" name="Turno adicional" x="66" y="10" width="97" height="16" />
+      <text id="7:475" name="15:00 – 23:00 · Realizado" x="66" y="32" width="132" height="13" />
+      <text id="7:476" name="$100" x="263" y="20" width="66" height="18" />
+    </frame>
+    <instance id="7:477" name="Navegación / Turnos" x="20" y="756" width="350" height="68" />
+</frame>
+<frame id="4:62" name="Ingresos" x="36" y="1954" width="390" height="844">
+    <ellipse id="4:63" name="Lavender aura" x="112" y="-85" width="370" height="300" />
+    <ellipse id="4:64" name="Ice aura" x="-133" y="214" width="280" height="380" />
+    <ellipse id="4:65" name="Peach aura" x="105" y="559" width="350" height="260" />
+    <text id="4:66" name="9:41" x="27" y="17" width="27" height="16" />
+    <text id="4:67" name="●●●   ▰" x="302" y="17" width="54" height="14" />
+    <text id="9:231" name="Ingresos" x="22" y="69" width="346" height="36" />
+    <text id="9:232" name="Control de pagos por turnos" x="22" y="111" width="346" height="15.600000381469727" />
+    <frame id="9:233" name="Acción / calendar" x="326" y="63" width="42" height="42">
+      <instance id="9:234" name="Icon / calendar" x="11" y="11" width="20" height="20" />
+    </frame>
+    <frame id="9:236" name="Ingresos generados" x="22" y="143" width="346" height="108">
+      <text id="9:237" name="Generados · Diciembre 2026" x="15" y="13" width="164" height="14" />
+      <text id="9:238" name="$600.00" x="15" y="37" width="138" height="38" />
+      <text id="9:239" name="6 realizados  ·  $800 proyectados" x="15" y="80" width="192" height="14" />
+    </frame>
+    <frame id="9:240" name="Selector" x="22" y="258" width="346" height="42">
+      <frame id="9:241" name="Ingresos" x="4" y="4" width="169" height="34">
+        <text id="9:242" name="Ingresos" x="59" y="10" width="51" height="14" />
+      </frame>
+      <frame id="9:243" name="Turnos" x="173" y="4" width="169" height="34">
+        <text id="9:244" name="Turnos" x="64.5" y="10" width="40" height="14" />
+      </frame>
+    </frame>
+    <frame id="9:245" name="Gráfico mensual" x="22" y="302" width="346" height="246">
+      <text id="9:246" name="Ingresos generados por mes" x="14" y="13" width="207" height="18" />
+      <text id="9:247" name="Julio – Diciembre 2026" x="14" y="37" width="120" height="13" />
+      <text id="9:248" name="$800" x="8" y="66" width="40" height="12" />
+      <rounded-rectangle id="9:249" name="Línea de cuadrícula" x="49" y="72" width="280" height="1" />
+      <text id="9:250" name="$600" x="8" y="96" width="40" height="12" />
+      <rounded-rectangle id="9:251" name="Línea de cuadrícula" x="49" y="102" width="280" height="1" />
+      <text id="9:252" name="$400" x="8" y="126" width="40" height="12" />
+      <rounded-rectangle id="9:253" name="Línea de cuadrícula" x="49" y="132" width="280" height="1" />
+      <text id="9:254" name="$200" x="8" y="156" width="40" height="12" />
+      <rounded-rectangle id="9:255" name="Línea de cuadrícula" x="49" y="162" width="280" height="1" />
+      <text id="9:256" name="$0" x="8" y="186" width="40" height="12" />
+      <rounded-rectangle id="9:257" name="Línea de cuadrícula" x="49" y="192" width="280" height="1" />
+      <rounded-rectangle id="9:258" name="Barra Jul" x="62" y="117" width="27" height="75" />
+      <text id="9:259" name="Jul" x="58" y="204" width="35" height="12" />
+      <rounded-rectangle id="9:260" name="Barra Ago" x="107" y="87" width="27" height="105" />
+      <text id="9:261" name="Ago" x="103" y="204" width="35" height="12" />
+      <rounded-rectangle id="9:262" name="Barra Sep" x="152" y="132" width="27" height="60" />
+      <text id="9:263" name="Sep" x="148" y="204" width="35" height="12" />
+      <rounded-rectangle id="9:264" name="Barra Oct" x="197" y="87" width="27" height="105" />
+      <text id="9:265" name="Oct" x="193" y="204" width="35" height="12" />
+      <rounded-rectangle id="9:266" name="Barra Nov" x="242" y="72" width="27" height="120" />
+      <text id="9:267" name="Nov" x="238" y="204" width="35" height="12" />
+      <rounded-rectangle id="9:268" name="Barra Dic" x="287" y="102" width="27" height="90" />
+      <text id="9:269" name="Dic" x="283" y="204" width="35" height="12" />
+      <text id="9:270" name="$600" x="278" y="84" width="45" height="13.199999809265137" />
+    </frame>
+    <text id="9:271" name="Períodos de pago" x="22" y="568" width="152" height="22" />
+    <frame id="9:272" name="Período Nov. 2026" x="22" y="599" width="346" height="67">
+      <text id="9:273" name="Nov. 2026" x="14" y="10" width="70" height="17" />
+      <text id="9:274" name="Pago: enero 2027" x="14" y="34" width="93" height="13" />
+      <text id="9:275" name="$800" x="184" y="12" width="77" height="21.600000381469727" />
+      <text id="9:276" name="Pendiente" x="171" y="38" width="90" height="13.199999809265137" />
+      <instance id="9:277" name="Icon / right" x="312" y="26" width="16" height="16" />
+    </frame>
+    <frame id="9:279" name="Período Dic. 2026" x="22" y="674" width="346" height="67">
+      <text id="9:280" name="Dic. 2026" x="14" y="10" width="65" height="17" />
+      <text id="9:281" name="Pago: febrero 2027" x="14" y="34" width="101" height="13" />
+      <text id="9:282" name="$600" x="184" y="12" width="77" height="21.600000381469727" />
+      <text id="9:283" name="En curso" x="171" y="38" width="90" height="13.199999809265137" />
+      <instance id="9:284" name="Icon / right" x="312" y="26" width="16" height="16" />
+    </frame>
+    <instance id="9:286" name="Navegación / Ingresos" x="20" y="756" width="350" height="68" />
+</frame>
+<frame id="4:69" name="Período de pago" x="478" y="1954" width="390" height="844">
+    <ellipse id="4:70" name="Lavender aura" x="112" y="-85" width="370" height="300" />
+    <ellipse id="4:71" name="Ice aura" x="-133" y="214" width="280" height="380" />
+    <ellipse id="4:72" name="Peach aura" x="105" y="559" width="350" height="260" />
+    <text id="4:73" name="9:41" x="27" y="17" width="27" height="16" />
+    <text id="4:74" name="●●●   ▰" x="302" y="17" width="54" height="14" />
+    <frame id="9:307" name="Acción / left" x="22" y="58" width="42" height="42">
+      <instance id="9:308" name="Icon / left" x="11" y="11" width="20" height="20" />
+    </frame>
+    <text id="9:310" name="Diciembre 2026" x="77" y="63" width="286" height="31.200000762939453" />
+    <text id="9:311" name="Período de pago" x="77" y="100" width="286" height="15.600000381469727" />
+    <frame id="9:312" name="En curso" x="22" y="134" width="90" height="25">
+      <text id="9:313" name="En curso" x="21.5" y="6" width="47" height="13" />
+    </frame>
+    <frame id="9:314" name="Ingresos del período" x="22" y="172" width="346" height="155">
+      <text id="9:315" name="Ingresos generados" x="15" y="15" width="124" height="16" />
+      <text id="9:316" name="$600.00" x="15" y="40" width="164" height="46" />
+      <rounded-rectangle id="9:317" name="Separador" x="15" y="95" width="316" height="1" />
+      <frame id="9:318" name="Fecha estimada de cobro" x="15" y="109" width="316" height="25">
+        <text id="9:319" name="Fecha estimada de cobro" x="0" y="4.5" width="157" height="16" />
+        <text id="9:320" name="Febrero 2027" x="225" y="4" width="91" height="17" />
+      </frame>
+    </frame>
+    <frame id="9:321" name="Realizados" x="22" y="342" width="167" height="83">
+      <rounded-rectangle id="9:322" name="Matiz" x="11" y="10" width="145" height="3" />
+      <text id="9:323" name="6" x="14" y="19" width="17" height="30" />
+      <text id="9:324" name="Realizados" x="14" y="51" width="142" height="14.399999618530273" />
+    </frame>
+    <frame id="9:325" name="Por realizar" x="201" y="342" width="167" height="83">
+      <rounded-rectangle id="9:326" name="Matiz" x="11" y="10" width="145" height="3" />
+      <text id="9:327" name="2" x="14" y="19" width="16" height="30" />
+      <text id="9:328" name="Por realizar" x="14" y="51" width="142" height="14.399999618530273" />
+    </frame>
+    <frame id="9:329" name="Cobrado" x="22" y="437" width="167" height="83">
+      <rounded-rectangle id="9:330" name="Matiz" x="11" y="10" width="145" height="3" />
+      <text id="9:331" name="$0" x="14" y="19" width="34" height="30" />
+      <text id="9:332" name="Cobrado" x="14" y="51" width="142" height="14.399999618530273" />
+    </frame>
+    <frame id="9:333" name="Proyectado" x="201" y="437" width="167" height="83">
+      <rounded-rectangle id="9:334" name="Matiz" x="11" y="10" width="145" height="3" />
+      <text id="9:335" name="$800" x="14" y="19" width="68" height="30" />
+      <text id="9:336" name="Proyectado" x="14" y="51" width="142" height="14.399999618530273" />
+    </frame>
+    <frame id="9:337" name="Cálculo del período" x="22" y="535" width="346" height="90">
+      <frame id="9:338" name="Tarifa por turno" x="15" y="12" width="315" height="25">
+        <text id="9:339" name="Tarifa por turno" x="0" y="4.5" width="97" height="16" />
+        <text id="9:340" name="$100.00" x="258" y="4" width="57" height="17" />
+      </frame>
+      <frame id="9:341" name="Pendiente de cobro" x="15" y="50" width="315" height="25">
+        <text id="9:342" name="Pendiente de cobro" x="0" y="4.5" width="122" height="16" />
+        <text id="9:343" name="$600.00" x="256" y="4" width="59" height="17" />
+      </frame>
+    </frame>
+    <frame id="9:344" name="Historial de diciembre" x="22" y="640" width="346" height="54">
+      <text id="9:345" name="Ver turnos realizados" x="15" y="18" width="145" height="17" />
+      <instance id="9:346" name="Icon / right" x="313" y="18" width="18" height="18" />
+    </frame>
+    <frame id="9:348" name="Marcar período como cobrado" x="22" y="701" width="346" height="49">
+      <text id="9:349" name="Marcar período como cobrado" x="63.5" y="15.5" width="219" height="18" />
+    </frame>
+    <instance id="9:350" name="Navegación / Ingresos" x="20" y="756" width="350" height="68" />
+</frame>
+<frame id="4:76" name="Ajustes" x="920" y="1954" width="390" height="844">
+    <ellipse id="4:77" name="Lavender aura" x="112" y="-85" width="370" height="300" />
+    <ellipse id="4:78" name="Ice aura" x="-133" y="214" width="280" height="380" />
+    <ellipse id="4:79" name="Peach aura" x="105" y="559" width="350" height="260" />
+    <text id="4:80" name="9:41" x="27" y="17" width="27" height="16" />
+    <text id="4:81" name="●●●   ▰" x="302" y="17" width="54" height="14" />
+    <text id="9:371" name="Ajustes" x="22" y="69" width="346" height="36" />
+    <text id="9:372" name="Personaliza tu calendario" x="22" y="111" width="346" height="15.600000381469727" />
+    <text id="9:373" name="Pagos por turno" x="22" y="144" width="139" height="22" />
+    <frame id="9:374" name="Configuración de pagos" x="22" y="175" width="346" height="129">
+      <text id="9:375" name="Importe por turno" x="15" y="12" width="110" height="16" />
+      <text id="9:376" name="$100.00" x="15" y="34" width="77" height="23" />
+      <instance id="9:377" name="Icon / right" x="312" y="35" width="18" height="18" />
+      <rounded-rectangle id="9:379" name="Separador" x="15" y="64" width="316" height="1" />
+      <text id="9:380" name="Plazo estimado de pago" x="15" y="77" width="149" height="16" />
+      <text id="9:381" name="2 meses después del período" x="15" y="99" width="199" height="17" />
+      <instance id="9:382" name="Icon / right" x="312" y="99" width="18" height="18" />
+    </frame>
+    <text id="9:384" name="Horarios habituales" x="22" y="326" width="170" height="22" />
+    <frame id="9:385" name="Horarios preestablecidos" x="22" y="357" width="346" height="101">
+      <ellipse id="9:386" name="Estado" x="15" y="17" width="8" height="8" />
+      <frame id="9:387" name="Normal" x="32" y="8" width="285" height="25">
+        <text id="9:388" name="Normal" x="0" y="4.5" width="45" height="16" />
+        <text id="9:389" name="07:00 – 15:00" x="193" y="4" width="92" height="17" />
+      </frame>
+      <rounded-rectangle id="9:390" name="Separador" x="15" y="49" width="316" height="1" />
+      <ellipse id="9:391" name="Estado" x="15" y="65" width="8" height="8" />
+      <frame id="9:392" name="Turno" x="32" y="57" width="285" height="25">
+        <text id="9:393" name="Turno" x="0" y="4.5" width="36" height="16" />
+        <text id="9:394" name="15:00 – 23:00" x="192" y="4" width="93" height="17" />
+      </frame>
+    </frame>
+    <text id="9:395" name="Notificaciones" x="22" y="480" width="126" height="22" />
+    <frame id="9:396" name="Avisos" x="22" y="510" width="346" height="103">
+      <text id="9:397" name="Recordar antes del turno" x="15" y="17" width="250" height="16.799999237060547" />
+      <frame id="9:398" name="Recordar antes del turno / Toggle" x="285" y="13" width="43" height="25" />
+      <rounded-rectangle id="9:400" name="Separador" x="15" y="51" width="316" height="1" />
+      <text id="9:401" name="Confirmar turnos realizados" x="15" y="69" width="250" height="16.799999237060547" />
+      <frame id="9:402" name="Confirmar turnos realizados / Toggle" x="285" y="65" width="43" height="25" />
+    </frame>
+    <frame id="9:404" name="Datos y calendario" x="22" y="631" width="346" height="103">
+      <text id="9:405" name="Exportar calendario e ingresos" x="14" y="18" width="205" height="17" />
+      <instance id="9:406" name="Icon / right" x="312" y="18" width="18" height="18" />
+      <rounded-rectangle id="9:408" name="Separador" x="15" y="51" width="316" height="1" />
+      <text id="9:409" name="Copia de seguridad" x="14" y="67" width="131" height="17" />
+      <instance id="9:410" name="Icon / right" x="312" y="67" width="18" height="18" />
+    </frame>
+    <instance id="9:412" name="Navegación / Ajustes" x="20" y="756" width="350" height="68" />
+</frame>
+<frame id="9:434" name="Ingresos · Turnos realizados" x="1362" y="1954" width="390" height="844">
+    <ellipse id="9:435" name="Lavender aura" x="112" y="-85" width="370" height="300" />
+    <ellipse id="9:436" name="Ice aura" x="-133" y="214" width="280" height="380" />
+    <ellipse id="9:437" name="Peach aura" x="105" y="559" width="350" height="260" />
+    <text id="9:438" name="9:41" x="27" y="17" width="27" height="16" />
+    <text id="9:439" name="●●●   ▰" x="302" y="17" width="54" height="14" />
+    <text id="9:440" name="Ingresos" x="22" y="69" width="346" height="36" />
+    <text id="9:441" name="Historial mensual de turnos" x="22" y="111" width="346" height="15.600000381469727" />
+    <frame id="9:442" name="Acción / calendar" x="326" y="63" width="42" height="42">
+      <instance id="9:443" name="Icon / calendar" x="11" y="11" width="20" height="20" />
+    </frame>
+    <frame id="9:445" name="Turnos del año" x="22" y="143" width="346" height="108">
+      <text id="9:446" name="Turnos realizados · jul. – dic. 2026" x="15" y="13" width="194" height="14" />
+      <text id="9:447" name="37" x="15" y="37" width="43" height="41" />
+      <text id="9:448" name="296 horas en turnos adicionales" x="15" y="80" width="184" height="14" />
+    </frame>
+    <frame id="9:449" name="Selector" x="22" y="258" width="346" height="42">
+      <frame id="9:450" name="Ingresos" x="4" y="4" width="169" height="34">
+        <text id="9:451" name="Ingresos" x="59.5" y="10" width="50" height="14" />
+      </frame>
+      <frame id="9:452" name="Turnos" x="173" y="4" width="169" height="34">
+        <text id="9:453" name="Turnos" x="64" y="10" width="41" height="14" />
+      </frame>
+    </frame>
+    <frame id="9:454" name="Gráfico mensual" x="22" y="302" width="346" height="246">
+      <text id="9:455" name="Turnos realizados por mes" x="14" y="13" width="192" height="18" />
+      <text id="9:456" name="Julio – Diciembre 2026" x="14" y="37" width="120" height="13" />
+      <text id="9:457" name="8" x="8" y="66" width="40" height="12" />
+      <rounded-rectangle id="9:458" name="Línea de cuadrícula" x="49" y="72" width="280" height="1" />
+      <text id="9:459" name="6" x="8" y="96" width="40" height="12" />
+      <rounded-rectangle id="9:460" name="Línea de cuadrícula" x="49" y="102" width="280" height="1" />
+      <text id="9:461" name="4" x="8" y="126" width="40" height="12" />
+      <rounded-rectangle id="9:462" name="Línea de cuadrícula" x="49" y="132" width="280" height="1" />
+      <text id="9:463" name="2" x="8" y="156" width="40" height="12" />
+      <rounded-rectangle id="9:464" name="Línea de cuadrícula" x="49" y="162" width="280" height="1" />
+      <text id="9:465" name="0" x="8" y="186" width="40" height="12" />
+      <rounded-rectangle id="9:466" name="Línea de cuadrícula" x="49" y="192" width="280" height="1" />
+      <rounded-rectangle id="9:467" name="Barra Jul" x="62" y="117" width="27" height="75" />
+      <text id="9:468" name="Jul" x="58" y="204" width="35" height="12" />
+      <rounded-rectangle id="9:469" name="Barra Ago" x="107" y="87" width="27" height="105" />
+      <text id="9:470" name="Ago" x="103" y="204" width="35" height="12" />
+      <rounded-rectangle id="9:471" name="Barra Sep" x="152" y="132" width="27" height="60" />
+      <text id="9:472" name="Sep" x="148" y="204" width="35" height="12" />
+      <rounded-rectangle id="9:473" name="Barra Oct" x="197" y="87" width="27" height="105" />
+      <text id="9:474" name="Oct" x="193" y="204" width="35" height="12" />
+      <rounded-rectangle id="9:475" name="Barra Nov" x="242" y="72" width="27" height="120" />
+      <text id="9:476" name="Nov" x="238" y="204" width="35" height="12" />
+      <rounded-rectangle id="9:477" name="Barra Dic" x="287" y="102" width="27" height="90" />
+      <text id="9:478" name="Dic" x="283" y="204" width="35" height="12" />
+      <text id="9:479" name="6" x="278" y="84" width="45" height="13.199999809265137" />
+    </frame>
+    <text id="9:480" name="Diciembre 2026" x="22" y="568" width="139" height="22" />
+    <frame id="9:481" name="Turnos realizados" x="22" y="601" width="167" height="83">
+      <rounded-rectangle id="9:482" name="Matiz" x="11" y="10" width="145" height="3" />
+      <text id="9:483" name="6" x="14" y="19" width="17" height="30" />
+      <text id="9:484" name="Turnos realizados" x="14" y="51" width="142" height="14.399999618530273" />
+    </frame>
+    <frame id="9:485" name="Turnos pendientes" x="201" y="601" width="167" height="83">
+      <rounded-rectangle id="9:486" name="Matiz" x="11" y="10" width="145" height="3" />
+      <text id="9:487" name="2" x="14" y="19" width="16" height="30" />
+      <text id="9:488" name="Turnos pendientes" x="14" y="51" width="142" height="14.399999618530273" />
+    </frame>
+    <frame id="9:489" name="Ver historial del mes" x="22" y="703" width="346" height="45">
+      <text id="9:490" name="Ver historial del mes" x="104" y="14" width="138" height="17" />
+    </frame>
+    <instance id="9:491" name="Navegación / Ingresos" x="20" y="756" width="350" height="68" />
+</frame>
+</frames>

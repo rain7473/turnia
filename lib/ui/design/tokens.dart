@@ -25,6 +25,19 @@ abstract final class AppColors {
       grid = Color(0x8ccfd0e2),
       bar = Color(0xd4b5a9ef);
   static const border = Color(0xf2ffffff);
+  static const orange = Color(0xff9b4a0c),
+      danger = Color(0xffa52842),
+      purple = Color(0xffe9dffd),
+      red = Color(0xffffdde4),
+      success = done,
+      vacationText = Color(0xff7543a5),
+      normalMark = Color(0xff478565),
+      extraMark = Color(0xff3f61ac),
+      doubleMark = Color(0xffc66619),
+      offMark = Color(0xff8d92a6),
+      field = Color(0xbfffffff),
+      modal = Color(0xfff9f8ff),
+      overlay = Color(0x30202334);
 }
 
 abstract final class AppTypography {
@@ -86,6 +99,9 @@ abstract final class AppRadius {
 abstract final class AppShadows {
   // Figma 5:34 and the other inspected glass cards have no drop shadow.
   static const glass = <BoxShadow>[];
+  static const primary = [
+    BoxShadow(color: Color(0x386650d9), blurRadius: 16, offset: Offset(0, 6)),
+  ];
 }
 
 abstract final class AppGradients {
@@ -139,7 +155,20 @@ enum AppIcons {
   plus,
   left('chevron-left'),
   right('chevron-right'),
-  repeat;
+  repeat,
+  check,
+  edit,
+  trash,
+  more,
+  copy,
+  bookmark,
+  x,
+  chevronDown('chevron-down'),
+  move,
+  moon,
+  alert,
+  heart,
+  umbrella;
 
   const AppIcons([this.file]);
   final String? file;
@@ -154,8 +183,10 @@ enum AppIcons {
 }
 
 abstract final class AppMotion {
-  // Static reference. No additional motion until a transition is specified.
-  static const duration = Duration.zero;
+  static const duration = Duration(milliseconds: 180);
+  static const curve = Curves.easeOutCubic;
+  static Duration of(BuildContext context) =>
+      MediaQuery.disableAnimationsOf(context) ? Duration.zero : duration;
 }
 
 abstract final class AppTheme {
@@ -163,18 +194,111 @@ abstract final class AppTheme {
     useMaterial3: true,
     fontFamily: 'Inter',
     scaffoldBackgroundColor: Colors.transparent,
+    splashFactory: InkSparkle.splashFactory,
+    dividerColor: AppColors.grid,
+    actionIconTheme: ActionIconThemeData(
+      backButtonIconBuilder: (_) => AppIcons.left.draw(),
+    ),
+    appBarTheme: AppBarTheme(
+      backgroundColor: Colors.transparent,
+      surfaceTintColor: Colors.transparent,
+      titleTextStyle: AppTypography.hero,
+    ),
+    bottomSheetTheme: const BottomSheetThemeData(
+      backgroundColor: AppColors.modal,
+      showDragHandle: true,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(AppRadius.hero),
+        ),
+      ),
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: AppColors.modal,
+      surfaceTintColor: Colors.transparent,
+      titleTextStyle: AppTypography.section,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.panel),
+      ),
+    ),
+    snackBarTheme: SnackBarThemeData(
+      backgroundColor: AppColors.ink,
+      behavior: SnackBarBehavior.floating,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.action),
+      ),
+    ),
+    switchTheme: SwitchThemeData(
+      thumbColor: const WidgetStatePropertyAll(Colors.white),
+      trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
+      trackColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected)
+            ? AppColors.primary
+            : AppColors.grid,
+      ),
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: AppColors.field,
+      labelStyle: AppTypography.subtitle,
+      hintStyle: AppTypography.subtitle,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(AppRadius.tile),
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(AppRadius.tile),
+        borderSide: const BorderSide(color: AppColors.border),
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(AppRadius.tile),
+        borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+      ),
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: FilledButton.styleFrom(
+        backgroundColor: AppColors.primary,
+        foregroundColor: Colors.white,
+        minimumSize: const Size(44, 49),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.tile),
+        ),
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: OutlinedButton.styleFrom(
+        backgroundColor: Colors.white,
+        foregroundColor: AppColors.primary,
+        side: BorderSide.none,
+        minimumSize: const Size(44, 49),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadius.tile),
+        ),
+      ),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: TextButton.styleFrom(
+        textStyle: AppTypography.style(13, FontWeight.w600),
+        foregroundColor: AppColors.accent,
+      ),
+    ),
     colorScheme: const ColorScheme.light(
       primary: AppColors.primary,
       secondary: AppColors.accent,
       onSurface: AppColors.ink,
       onSurfaceVariant: AppColors.muted,
+      error: AppColors.danger,
+      outlineVariant: AppColors.grid,
+      surface: AppColors.modal,
+      primaryContainer: AppColors.selected,
+      onPrimaryContainer: AppColors.accent,
     ),
     textTheme: TextTheme(
       headlineLarge: AppTypography.title,
       titleLarge: AppTypography.hero,
       titleMedium: AppTypography.section,
       bodyLarge: AppTypography.body,
-      bodyMedium: AppTypography.subtitle,
+      bodyMedium: AppTypography.style(14, FontWeight.w500),
       bodySmall: AppTypography.caption,
     ),
   );
