@@ -1,4 +1,4 @@
-# Turnia · Sistema visual de desarrollo
+# Turnia · Sistema visual de Turnia
 
 [Tablero de Figma 4:2](https://www.figma.com/design/4IRmLOPQxigoCWJDOUl8Je?node-id=4-2). Se revisaron la captura general, el árbol de doce marcos y las variables. MCP entregó las propiedades y capturas individuales de Inicio (4:6), Calendario semanal (4:20), Mis turnos (4:55) e Ingresos (4:62). Los otros ocho marcos quedaron fuera de la consulta detallada por el límite de llamadas del plan Starter. Esta cobertura parcial no certifica todos los estados.
 
@@ -6,14 +6,10 @@
 
 ```sh
 flutter pub get
-flutter run --debug -t lib/design_preview.dart
+flutter run --debug -t lib/main.dart
 ```
 
-El punto de entrada independiente solo funciona en depuración. No inicia Drift ni Riverpod, no crea registros y no añade rutas. Usa un emulador de desarrollo. La instalación de esta variante comparte el identificador de la aplicación. Para volver a Turnia usa `flutter run -t lib/main.dart`. El tema y los componentes de producción se conservan hasta la siguiente fase.
-
-## Auditoría inicial
-
-Las 14 pruebas previas pasaron. La aplicación conserva las ramas de GoRouter /, /calendario, /turnos, /ingresos y /ajustes. Los detalles y formularios se abren sobre esas ramas. La presentación actual utiliza ThemeData Material 3, Scaffold opaco, componentes Panel, Section, Empty, Dot, DataLine, MonthPicker y SlotEditor y estilos de jornada en lib/ui/style.dart. Aplicar el tema nuevo a todas las ramas de inmediato ocultaría el fondo bajo superficies opacas y mezclaría la paleta anterior con los nuevos colores. Por eso se prueban las bases por separado en lib/ui/design.
+Las cinco ramas de GoRouter usan el tema de producción y conservan su posición al cambiar de sección. Los detalles y formularios se abren en el navegador raíz. El muestrario opcional de componentes sigue disponible con `flutter run --debug -t lib/design_preview.dart` en un emulador de pruebas. Todas las variantes usan el mismo identificador Android.
 
 ## Valores de Figma
 
@@ -45,7 +41,7 @@ La variable de desenfoque SDS vale 4 px. El efecto Blur/Glass se convierte en si
 | Jornada de Inicio | BF | 20 | 346 × 76 |
 | Navegación | C9 | 24 | 350 × 68 |
 
-Las tarjetas consultadas no incluyen sombra proyectada. AppShadows.glass está vacío. Las sombras de botones de otros marcos, los colores de vacaciones, incapacidad y cancelación y las transiciones quedan pendientes de propiedades verificables. AppMotion evita añadir movimiento al espécimen estático.
+Las tarjetas consultadas no incluyen sombra proyectada. AppShadows.glass está vacío. Las sombras de botones de otros marcos, los colores de vacaciones, incapacidad y cancelación y las transiciones quedan pendientes de propiedades verificables. Las transiciones de selección duran 180 ms y se desactivan si el dispositivo solicita reducir el movimiento.
 
 ## Fondo y medidas
 
@@ -57,7 +53,7 @@ Referencia de 390 × 844, radio exterior del marco 32. Se emplea el área comple
 | Ice 4:8 | −133, 214 | 280 × 380 | #D0E9F6 | 54 % | 30 |
 | Peach 4:9 | 105, 559 | 350 × 260 | #F6DBD2 | 35 % | 34 |
 
-Los SVG originales incluyen márgenes de 64, 60 y 68. ImageFiltered aplica el desenfoque de las elipses. RepaintBoundary aísla el fondo del desplazamiento. Las tarjetas hermanas sin solapamiento comparten BackdropGroup. Para cristales superpuestos se usa GlassPanel con grouped desactivado.
+Los SVG originales incluyen márgenes de 64, 60 y 68. Un CustomPainter dibuja las elipses con MaskFilter.blur y los valores de los originales en una sola capa. RepaintBoundary aísla el fondo del desplazamiento. Las tarjetas hermanas sin solapamiento comparten BackdropGroup. Para cristales superpuestos se usa GlassPanel con grouped desactivado.
 
 El margen de contenido es 22, el de navegación 20. La tarjeta principal mide 346 × 146, radio 26 e interior de 16. La de ingresos mide 346 × 108 con radio 24. Las filas de Inicio tienen separación de 8 e interior de 12. Contenedores de icono de 47 × 47 con radio 16, celdas de 40 × 42 con radio 12 y paso horizontal de 45. Otros radios presentes son 7 y 10. Las alturas de los ejemplos se permiten crecer con el contenido.
 
@@ -80,4 +76,6 @@ Se compararon muestras de la vista previa en Android 15 a 390 × 844 lógicos co
 
 Las capturas de [vista general](preview.png), [paleta](palette.png), [tipografía](type.png) y [cristal](glass.png) se guardan solo como documentación. El muestrario presenta los hexadecimales en el orden ARGB de Flutter. Las pruebas de widgets recorren el contenido a 320 × 640 con texto al 200 %, 390 × 844 al 100 % y 480 × 900 al 130 %.
 
-El lector SVG avisa de que no procesa feFlood y feBlend en las auras exportadas. En estos recursos preparan un fondo transparente para el desenfoque. El filtro nativo de Flutter aplica el sigma del SVG sobre la elipse transparente. No se ha medido el rendimiento en un teléfono físico de gama media.
+## Aplicación integrada
+
+El [informe de la fase 2](design/VISUAL_AUDIT.md) distingue los valores recuperados y las aproximaciones de cada pantalla. Se conservaron el [tablero](design/references/tablero.png), los cuatro marcos detallados y las [coordenadas de los doce marcos](design/reference-layout.xml). El [comparador local](design/validation/index.html) permite superponer la captura de Android y su referencia. Los PNG de la documentación quedan fuera de los recursos empaquetados.

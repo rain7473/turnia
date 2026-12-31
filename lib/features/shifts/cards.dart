@@ -267,7 +267,8 @@ class HistoryPage extends ConsumerWidget {
 
 class DayList extends ConsumerWidget {
   final DateTime day;
-  const DayList(this.day, {super.key});
+  final double spacing;
+  const DayList(this.day, {super.key, this.spacing = AppSpacing.sm});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final list = ref.watch(controllerProvider).onDay(day);
@@ -275,7 +276,10 @@ class DayList extends ConsumerWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (list.isEmpty) const Empty('Sin jornadas para este día.'),
-        for (final s in list) ...[if (s != list.first) small, ShiftCard(s)],
+        for (final s in list) ...[
+          if (s != list.first) SizedBox(height: spacing),
+          ShiftCard(s),
+        ],
       ],
     );
   }

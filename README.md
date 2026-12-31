@@ -1,15 +1,15 @@
 # Turnia
 
-Agenda Android en español para jornadas, turnos adicionales y cobros. Funciona localmente sin cuenta, servidor, sincronización ni datos de ejemplo. El proyecto se centra en Android. La interfaz provisional usa Material 3.
+Agenda Android en español para jornadas, turnos adicionales y cobros. Funciona localmente sin cuenta, servidor, sincronización ni datos de ejemplo. El proyecto se centra en Android. Las doce pantallas comparten el tema de cristal esmerilado, Inter y la navegación flotante de cinco secciones.
 
 ## Primer uso
 
 1. En **Ajustes → Tarifa y cobros** introduce el importe de cada adicional. La tarifa inicial es cero porque todavía no se ha definido un importe. La moneda inicial es USD y el plazo es de dos meses.
 2. En **Horarios habituales** revisa las franjas propuestas de 07:00 a 15:00 y de 15:00 a 23:00. Elige formato de 12 o 24 horas.
-3. Desde **Inicio** registra una jornada o planifica una semana. Al elegir ambos horarios en un día se forma un doblaje. Usa el marcador del planificador para guardar una plantilla.
+3. Desde **Inicio** registra una jornada o planifica una semana. Al elegir ambos horarios en un día se forma un doblaje. Pulsa Horario habitual para aplicar plantillas. También puedes guardar la semana como plantilla debajo del resumen.
 4. Desde **Calendario** pulsa la cabecera para saltar a una fecha, desliza para cambiar de período o alterna Mes y Semana. El detalle del día aparece debajo del calendario. También se abre desde los días de Inicio.
-5. En **Turnos** pulsa el mes para elegir mes y año. Confirma los turnos realizados. El menú de cada jornada permite editar, mover, cancelar, volver a pendiente, ver el historial o eliminar. Un turno activo puede intercambiar su fecha con otro.
-6. En **Ingresos** pulsa una barra para consultar el mes. En los períodos por mes trabajado, abre el detalle para registrar el importe y la fecha de un pago parcial o completar el saldo. La serie de cobros se agrupa por fecha real de recepción.
+5. En **Turnos** pulsa el mes para elegir mes y año. Confirma los turnos realizados. Tocar una tarjeta abre un menú que permite editar, mover, cancelar, volver a pendiente, ver el historial o eliminar. Un turno activo puede intercambiar su fecha con otro.
+6. En **Ingresos** pulsa una barra para consultar el mes. En los períodos por mes trabajado, abre el detalle para registrar el importe y la fecha de un pago parcial o completar el saldo. Pulsa el título del gráfico para alternar entre lo generado y lo cobrado por fecha de recepción. El selector Turnos realizados abre las estadísticas.
 7. En **Ajustes** activa los recordatorios que necesites. Android solicitará permiso cuando corresponda. Exporta una copia antes de desinstalar o cambiar de teléfono.
 
 ## Entorno y ejecución
@@ -42,7 +42,7 @@ La salida es `build/app/outputs/flutter-apk/app-debug.apk`. Compila la APK de la
 - `lib/core/agenda.dart` coordina las operaciones de dominio. La agenda agrupa jornadas, historial, pagos, preferencias y plantillas. El controlador Riverpod comprueba el estado de partida, persiste el cambio, publica el resultado y sincroniza los avisos en serie. Un fallo de permisos se comunica sin perder lo guardado.
 - `lib/features` separa inicio, calendario, jornadas, planificación, ingresos, notificaciones y ajustes. Los modelos, cálculos y validaciones de dominio son Dart independiente de los widgets.
 - `lib/data/database.dart` implementa el contrato Store con Drift y SQLite nativo en otro isolate. Usa SQL explícito con parámetros, esquema versionado y transacciones. Actualiza las filas modificadas y compara identificadores al restaurar una copia. No requiere generación de código.
-- `lib/ui/style.dart` centraliza colores, espaciados, tipografía, estilos de tipos y formatos. `lib/ui/shared.dart` reúne componentes y diálogos. `lib/ui/material.dart` concentra la importación Material del SDK usada por TableCalendar. El [diseño de Figma](https://www.figma.com/design/4IRmLOPQxigoCWJDOUl8Je?node-id=4-2) queda para la segunda fase.
+- `lib/ui/design` concentra el tema, los valores visuales y la composición del cristal. `lib/ui/style.dart` reúne formatos y estados. `lib/ui/components.dart`, `calendar_grid.dart` y `shared.dart` reúnen la navegación y los controles reutilizables.
 
 ## Modelo local, versión 1
 
@@ -77,8 +77,8 @@ Al restaurar se comprueban versión, suma SHA-256, tipos, fechas, importes, dupl
 - `test/widget_test.dart` ejercita las vistas vacías, el calendario, las estadísticas, los filtros, la validación, la confirmación y reversión y la protección de datos existentes.
 - `integration_test/agenda_test.dart` ejecuta en Android un doblaje, un turno realizado, un pago parcial y una reapertura y restauración de SQLite en un archivo de prueba. Usa un emulador desechable, ya que Flutter puede sustituir o desinstalar la app de prueba.
 - Para verificar también la cola nativa de avisos, añade `--dart-define=TEST_ANDROID_ALERTS=true` al comando de integración y concede el permiso POST_NOTIFICATIONS al paquete `dev.turnia.turnia` en el emulador de prueba al instalarse. Esta variante compara las solicitudes antes y después de mover y cancelar un turno. La prueba no simula la entrega bajo todas las políticas de batería de fabricantes.
+- `test/visual_layout_test.dart` recorre las doce pantallas en tres resoluciones. `test/phase_two_test.dart` cubre el reintento de arranque, el movimiento de turnos, el historial, cancelaciones, navegación y ausencias.
 
+## Fase 2
 
-## Sistema visual en desarrollo
-
-La [guía del sistema visual](docs/design-system.md) reúne los valores verificados en Figma, los límites de la comparación y las capturas de Android. Para revisar el muestrario utiliza `flutter run --debug -t lib/design_preview.dart` en un emulador de desarrollo. El punto de entrada habitual sigue siendo `lib/main.dart`.
+Consulta la [guía del sistema visual](docs/design-system.md), el [informe de validación](docs/design/VISUAL_AUDIT.md) y el [comparador local de las 12 pantallas](docs/design/validation/index.html). Abre el HTML en un navegador conservando las carpetas de referencias y capturas. El punto de entrada de la aplicación es `lib/main.dart`. Los datos de la galería de validación viven en `test/visual/gallery.dart` y se mantienen en memoria.

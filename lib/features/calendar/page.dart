@@ -83,6 +83,7 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
           ),
           gap,
           plan,
+          small,
           Row(
             children: [
               IconButton(
@@ -121,7 +122,7 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
                   : AppIcons.right.draw(size: 18),
             ),
           ),
-          DayList(day),
+          DayList(day, spacing: 0),
           DataLine(
             'Horas del mes',
             hours(shifts.total((s) => s.minutes)),

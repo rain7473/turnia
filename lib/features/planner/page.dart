@@ -491,7 +491,7 @@ class _PlannerState extends ConsumerState<Planner> {
             vertical: AppSpacing.md,
           ),
         ),
-        const SizedBox(height: AppSpacing.md),
+        const SizedBox(height: AppSpacing.lg),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
           child: Row(

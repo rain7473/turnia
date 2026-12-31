@@ -21,3 +21,11 @@ Se integraron Inicio, las dos vistas del calendario, detalle diario, registro, p
 La primera comparación mostró que TableCalendar ajustaba el fondo al dígito. Se expandió la celda, se añadió la previsualización de doblaje en el destino y se adelantó la acción de guardar la semana. Se corrigieron alineaciones de los importes y estados, la anchura de la etiqueta de Inicio y el orden de los cobros abiertos. A 320 puntos con escala doble se detectó un desbordamiento en el selector de tipo. Se sustituyó la fila por una distribución en varias líneas. El fondo agrupa las tres elipses en una capa de dibujo con sus desenfoques nativos. La segunda pasada dejó de emitir avisos de filtros SVG.
 
 Análisis sin incidencias y 20 pruebas correctas, incluidas las 12 vistas con desplazamiento en tres configuraciones y teclado simulado en registro y movimiento. La auditoría final revisará los flujos que atraviesan varias pantallas y el espacio junto a las barras Android.
+
+## D · Auditoría y entrega
+
+Se ajustaron la altura de la cuadrícula, los márgenes inferiores de los formularios y la posición del botón del planificador. Se volvieron a capturar ambas vistas del calendario, el registro, el planificador y el movimiento. Se recuperaron en references las cuatro imágenes detalladas y el tablero general para consultar sin conexión desde validation/index.html.
+
+Se añadieron estados de carga y error recuperable al abrir la agenda. La primera prueba de reintento detectó que la función de actualización devolvía un Future. Se corrigió la actualización síncrona y se verificó la apertura en el segundo intento. Se revisaron el historial de movimiento, la cancelación, las ausencias y la navegación desde los detalles. No hay cambios de esquema ni de dominio.
+
+El análisis terminó sin incidencias. Pasaron 24 pruebas de Flutter y la integración en Android 15 con avisos nativos habilitados. Se compiló e instaló la APK de depuración de lib/main.dart después de la integración. El arranque con la agenda vacía quedó documentado en validation/inicio-vacio.png. El informe VISUAL_AUDIT.md recoge las diferencias restantes y las condiciones de prueba.

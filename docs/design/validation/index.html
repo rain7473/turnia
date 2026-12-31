@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Turnia · Comparación visual</title>
+<style>
+@font-face{font-family:Inter;src:url(../../../assets/fonts/Inter.ttf)}
+*{box-sizing:border-box}
+body{margin:0;color:#202334;font:500 14px/1.45 Inter,system-ui,sans-serif;
+background:linear-gradient(115deg,#ece9ff,#eaf3f7 45%,#f9f4ee) fixed}
+main{width:min(910px,100%);margin:auto;padding:24px}
+header,section,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between}
+h1{font:700 25px Inter,system-ui;margin:0}
+label{display:flex;gap:6px;align-items:center}
+select,button{padding:10px 14px;background:white;color:#4933ac;border:1px solid #dad6fa;border-radius:14px;font:inherit;cursor:pointer}
+a{color:#4933ac}
+input{accent-color:#6650d9}
+.tools{margin:14px 0}
+p{max-width:76ch;color:#51556e;margin:12px 0}
+section{justify-content:center;align-items:flex-start;flex-wrap:nowrap;gap:22px}
+figure{flex:1;min-width:0;max-width:390px;margin:0}
+figcaption{font-weight:600;text-align:center;padding:0 0 8px}
+.phone{position:relative;aspect-ratio:390 / 844;overflow:hidden;border-radius:8% / 3.7%;box-shadow:0 12px 34px #4933ac16;background-color:white}
+#device,#layer{display:block;width:100%;height:100%;object-fit:contain}
+#layer{position:absolute;inset:0;clip-path:inset(0 0 0 var(--cut));pointer-events:none}
+#ref{background-repeat:no-repeat}
+#ref:after{display:none;content:"";position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:#4933ac}
+.overlay #ref:after{display:block}
+[hidden]{display:none!important}
+@media(max-width:610px){main{padding:14px}.tools{gap:8px}section{gap:8px}body{font-size:12px}select{max-width:100%}}
+</style>
+<main>
+<header><h1>Turnia · Revisión visual</h1><select aria-label="Elegir pantalla" id="screen"></select></header>
+<div class="tools">
+<button type="button" id="prev" aria-label="Anterior">←</button>
+<button type="button" id="next" aria-label="Siguiente">→</button>
+<label><input type="checkbox" id="overlay"> Superponer</label>
+<input hidden type="range" id="slider" value="50" aria-label="División entre referencia y Android">
+<a id="original" href="../references/tablero.png">Abrir referencia</a>
+<a id="android" href="01-inicio.png">Abrir captura</a>
+</div>
+<p id="source" aria-live="polite"></p>
+<section id="pair">
+<figure><figcaption id="refTitle">Referencia</figcaption><div class="phone" id="ref" role="img" aria-label="Diseño de referencia"><img id="layer" hidden alt=""></div></figure>
+<figure id="result"><figcaption>Android 15</figcaption><div class="phone"><img id="device" alt="Captura de Turnia"></div></figure>
+</section>
+<p>Área de referencia de 390 × 844 puntos. Las capturas Android incluyen las barras del sistema y datos de prueba aislados. La comparación es visual. Puedes mover el divisor en el modo superpuesto.</p>
+</main>
+<script>
+const files=["01-inicio","02-calendario-mensual","03-calendario-semanal","04-detalle-dia","05-registrar-jornada","06-planificador","07-mover-turno","08-mis-turnos","09-ingresos","10-periodo","11-ajustes","12-estadisticas"];
+const names=['Inicio','Calendario mensual','Calendario semanal','Detalle del día','Registrar jornada','Planificador semanal','Mover turno','Mis turnos','Ingresos','Período de pago','Ajustes','Estadísticas de turnos'];
+const nodes=['4:6','4:13','4:20','4:27','4:34','4:41','4:48','4:55','4:62','4:69','4:76','9:434'];
+const el=id=>document.getElementById(id);
+const menu=el('screen');
+names.forEach((name,i)=>menu.add(new Option(String(i+1).padStart(2,'0')+' · '+name,i)));
+function show(){
+  const i=menu.selectedIndex,detail=[0,2,7,8].includes(i);
+  const shot=files[i]+'.png',src='../references/'+(detail?shot:'tablero.png');
+  el('android').href=el('layer').src=el('device').src=shot;
+  el('original').href=src;
+  el('source').textContent='Nodo '+nodes[i]+' · '+(detail?'Captura individual de Figma a tamaño original.':'Ampliación del tablero general. El detalle de trazos, texto y efectos es aproximado.');
+  const ref=el('ref');
+  ref.style.backgroundImage='url('+src+')';
+  ref.style.backgroundSize=detail?'100% 100%':(1814/390*100)+'% '+(2860/844*100)+'%';
+  ref.style.backgroundPosition=detail?'center':((36+442*(i%4))/1424*100)+'% '+((154+900*Math.floor(i/4))/2016*100)+'%';
+  const overlay=el('overlay').checked;
+  el('refTitle').textContent=overlay?'Referencia  /  Android 15':'Referencia';
+  el('result').hidden=overlay;
+  el('layer').hidden=el('slider').hidden=!overlay;
+  el('pair').classList.toggle('overlay',overlay);
+  ref.style.setProperty('--cut',el('slider').value+'%');
+}
+menu.onchange=el('overlay').onchange=show;
+el('slider').oninput=()=>el('ref').style.setProperty('--cut',el('slider').value+'%');
+el('prev').onclick=()=>{menu.selectedIndex=(menu.selectedIndex+11)%12;show()};
+el('next').onclick=()=>{menu.selectedIndex=(menu.selectedIndex+1)%12;show()};
+show();
+</script>
+</html>

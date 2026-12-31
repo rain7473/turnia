@@ -122,7 +122,7 @@ class MonthGrid extends ConsumerWidget {
     final today = date(ref.watch(nowProvider));
     return GlassPanel(
       grouped: true,
-      padding: EdgeInsets.fromLTRB(14, 5, 14, compact ? 20 : 12),
+      padding: EdgeInsets.fromLTRB(14, 5, 14, compact ? 20 : 18),
       child: Column(
         children: [
           Row(
@@ -183,7 +183,7 @@ class MonthGrid extends ConsumerWidget {
             availableGestures: AvailableGestures.horizontalSwipe,
             calendarStyle: const CalendarStyle(outsideDaysVisible: false),
             rowHeight: row,
-            daysOfWeekHeight: (compact ? 22 : 28) * scale.clamp(1, 1.6),
+            daysOfWeekHeight: 22 * scale.clamp(1, 1.6),
             onDaySelected: (d, _) {
               if (isSameDay(day, d) && onOpen != null) {
                 onOpen!();

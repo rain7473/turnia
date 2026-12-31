@@ -69,7 +69,7 @@ class AppScaffold extends StatelessWidget {
       ],
     );
     final body = SafeArea(
-      bottom: false,
+      bottom: back && navIndex == null,
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 620),
@@ -80,9 +80,7 @@ class AppScaffold extends StatelessWidget {
               AppSpacing.margin,
               back ? 13 : 18,
               AppSpacing.margin,
-              back && navIndex == null
-                  ? MediaQuery.paddingOf(context).bottom + 24
-                  : 20,
+              back && navIndex == null ? 24 : 20,
             ),
             children: [
               header,

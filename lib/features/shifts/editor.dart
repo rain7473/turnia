@@ -573,6 +573,7 @@ class _MovePageState extends ConsumerState<MovePage> {
           onChanged: (v) => reason = v,
           decoration: const InputDecoration(
             hintText: 'Motivo del cambio (opcional)',
+            constraints: BoxConstraints(minHeight: 57),
           ),
         ),
         gap,
@@ -580,7 +581,7 @@ class _MovePageState extends ConsumerState<MovePage> {
           'Se actualizarán el calendario y los recordatorios.',
           style: AppTypography.caption,
         ),
-        const SizedBox(height: 20),
+        const SizedBox(height: 26),
       ],
     );
   }
