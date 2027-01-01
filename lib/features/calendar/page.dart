@@ -2,6 +2,7 @@ import '../../ui/shared.dart';
 import '../home/page.dart';
 import '../planner/page.dart';
 import '../shifts/cards.dart';
+import '../photo_import/page.dart';
 
 class CalendarPage extends ConsumerStatefulWidget {
   final bool initialWeekly;
@@ -54,6 +55,11 @@ class _CalendarPageState extends ConsumerState<CalendarPage> {
         () => launch(Editor(day)),
       ),
       children: [
+        SecondaryButton(
+          'Importar horario desde foto',
+          () => open(context, const PhotoImportPage()),
+        ),
+        small,
         GlassSelector<bool>(
           options: const {true: 'Semana', false: 'Mes'},
           value: weekly,

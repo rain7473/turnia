@@ -16,6 +16,7 @@ class AutomationJob : JobService() {
         loader.ensureInitializationComplete(applicationContext, null)
         val current = FlutterEngine(applicationContext)
         engine = current
+        IntegrationBridge(applicationContext, current.dartExecutor.binaryMessenger)
         MethodChannel(current.dartExecutor.binaryMessenger, "turnia/automation").setMethodCallHandler { call, result ->
             if (call.method == "finished") {
                 result.success(null)

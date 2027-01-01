@@ -9,6 +9,7 @@ export 'features/automation/background.dart' show automationBackground;
 import 'features/automation/page.dart';
 import 'data/database.dart';
 import 'features/notifications/android.dart';
+import 'features/google_calendar/service.dart';
 import 'ui/shared.dart';
 
 void main() {
@@ -30,7 +31,12 @@ Future<Widget> _openAgenda() async {
     return ProviderScope(
       overrides: [
         controllerProvider.overrideWith(
-          () => Controller(db, initial, AndroidAlerts()),
+          () => Controller(
+            db,
+            initial,
+            AndroidAlerts(),
+            syncCalendar: () => GoogleCalendarSync(db).drain(),
+          ),
         ),
       ],
       child: const _ConfiguredApp(),
@@ -128,6 +134,16 @@ class _ConfiguredApp extends ConsumerWidget {
     if (a.automation.completed || existing) return const Turnia();
     return MaterialApp(
       theme: AppTheme.light,
+      darkTheme: AppTheme.dark,
+      themeMode: a.prefs.appearance == 'dark'
+          ? ThemeMode.dark
+          : a.prefs.appearance == 'light'
+          ? ThemeMode.light
+          : ThemeMode.system,
+      builder: (context, child) {
+        AppColors.dark = Theme.of(context).brightness == Brightness.dark;
+        return child!;
+      },
       debugShowCheckedModeBanner: false,
       locale: const Locale('es', 'PA'),
       supportedLocales: const [Locale('es', 'PA')],

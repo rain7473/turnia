@@ -201,7 +201,6 @@ class Automation {
     'rules': rules.map((e) => e.toJson()).toList(),
     'exceptions': exceptions.map((e) => e.toJson()).toList(),
     'manualPending': manualPending.toList(),
-    'googleCalendar': 'unavailable',
   };
   factory Automation.read(Json? j) =>
       j == null

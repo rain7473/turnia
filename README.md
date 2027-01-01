@@ -1,6 +1,6 @@
 # Turnia
 
-Agenda Android en español para jornadas, turnos adicionales y cobros. Funciona localmente sin cuenta, servidor, sincronización ni datos de ejemplo. El proyecto se centra en Android. Las doce pantallas comparten el tema de cristal esmerilado, Inter y la navegación flotante de cinco secciones.
+Agenda Android en español para jornadas, turnos adicionales y cobros. Funciona localmente sin cuenta ni servidor y ofrece sincronización opcional con Google Calendar. El proyecto se centra en Android. Las pantallas comparten el tema de cristal esmerilado, Inter y la navegación flotante de cinco secciones.
 
 ## Primer uso
 
@@ -88,4 +88,12 @@ Consulta la [guía del sistema visual](docs/design-system.md), el [informe de va
 Las preferencias de perfil, horario regular, feriados, días libres y confirmación automática se encuentran en Ajustes, Perfil y planificación automática. El asistente se muestra en el primer inicio sin datos. Consulta [fase 3A](docs/PHASE3A.md) para reglas de recurrencia y migración.
 
 En Ajustes, Apariencia y notificaciones puedes elegir Claro, Oscuro o Automático, configurar anticipaciones independientes y enviar notificaciones de prueba. Android ofrece el widget Turnia en su selector de widgets y permite redimensionarlo. Consulta las [evidencias y límites de fase 3B](docs/PHASE3B.md).
+
+## Importación de horarios y Google Calendar (fase 3C)
+
+Desde Calendario o Ajustes puedes importar una fotografía tomada con la cámara o elegida desde la galería o un archivo. El OCR latino está incluido en Android y procesa únicamente el recorte en el dispositivo. Selecciona tu sección, configura las abreviaturas de tu institución, corrige las jornadas y confirma cada registro antes de importar. Las tablas ambiguas permiten entrada manual y nunca se guardan automáticamente.
+
+Google Calendar se configura voluntariamente desde el onboarding o Ajustes. SQLite conserva la agenda principal y una cola persistente de cambios; los fallos de red no impiden guardar jornadas. La conexión requiere un cliente OAuth Android real. **La autenticación y sincronización con una cuenta real están pendientes de validación**. Consulta [configuración, alcance y comprobaciones de fase 3C](docs/PHASE3C.md).
+
+La validación de esta fase se limitó al código modificado, siguiendo el archivo local `reglasprueba.md`, sin ejecutar la suite completa ni compilar la aplicación entera. La comprobación específica es `flutter test --no-pub test/phase_three_c_test.dart`.
 

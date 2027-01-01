@@ -5,6 +5,9 @@ import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
 
 import '../core/agenda.dart';
+import '../features/google_calendar/store.dart';
+
+Variable<String> variable(String value) => Variable<String>(value);
 
 abstract interface class Store {
   Future<Agenda> load();
@@ -18,7 +21,7 @@ class TurniaDb extends GeneratedDatabase implements Store {
   factory TurniaDb.file(File file) =>
       TurniaDb(NativeDatabase.createInBackground(file));
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
   @override
   Iterable<TableInfo> get allTables => const [];
   @override
@@ -29,9 +32,15 @@ class TurniaDb extends GeneratedDatabase implements Store {
           'CREATE TABLE automatizacion (id INTEGER PRIMARY KEY CHECK(id=1), payload TEXT NOT NULL)',
         );
       }
+      if (from < 3) {
+        for (final sql in integrationSchema) {
+          await customStatement(sql);
+        }
+      }
     },
     onCreate: (m) async {
       for (final sql in [
+        ...integrationSchema,
         'CREATE TABLE jornadas (id TEXT PRIMARY KEY, day TEXT NOT NULL, kind TEXT NOT NULL, start INTEGER NOT NULL, end INTEGER NOT NULL, status TEXT NOT NULL, note TEXT NOT NULL, rate INTEGER NOT NULL CHECK(rate>=0), created TEXT NOT NULL, updated TEXT NOT NULL)',
         'CREATE INDEX fecha ON jornadas(day,start)',
         'CREATE TABLE pagos (id TEXT PRIMARY KEY, worked TEXT NOT NULL, received TEXT NOT NULL, amount INTEGER NOT NULL CHECK(amount>0), UNIQUE(worked,received,amount))',
@@ -139,5 +148,6 @@ class TurniaDb extends GeneratedDatabase implements Store {
         jsonEncode(next.prefs),
       ]);
     }
+    await queueCalendar(next);
   });
 }

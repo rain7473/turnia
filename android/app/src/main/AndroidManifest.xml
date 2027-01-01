@@ -1,10 +1,16 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
     <application android:allowBackup="false"
         android:label="Turnia"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
+        <activity android:name=".SchedulePhotoActivity" android:exported="false" android:theme="@style/NormalTheme" android:configChanges="orientation|screenSize|uiMode"/>
+        <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.imports" android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/import_paths"/>
+        </provider>
         <receiver android:name=".TurniaWidget" android:exported="true">
           <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter>
           <meta-data android:name="android.appwidget.provider" android:resource="@xml/turnia_widget_info"/>

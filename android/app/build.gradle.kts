@@ -49,4 +49,9 @@ flutter {
     source = "../.."
 }
 
-dependencies { coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5") }
+dependencies {
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
+    implementation("com.google.mlkit:text-recognition:16.0.1")
+    implementation("com.vanniktech:android-image-cropper:4.7.0")
+    implementation("com.google.android.gms:play-services-auth:22.0.0")
+}

@@ -7,6 +7,8 @@ import '../../ui/shared.dart';
 import '../automation/page.dart';
 import '../notifications/settings.dart';
 import '../planner/page.dart';
+import '../photo_import/page.dart';
+import '../google_calendar/page.dart';
 
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
@@ -155,6 +157,21 @@ class SettingsPage extends ConsumerWidget {
       title: 'Ajustes',
       subtitle: 'Personaliza tu calendario',
       children: [
+        Panel(
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Importar horario desde una fotografía'),
+            subtitle: const Text('OCR local con revisión antes de guardar'),
+            trailing: AppIcons.right.draw(),
+            onTap: () => open(context, const PhotoImportPage()),
+          ),
+        ),
+        gap,
+        SecondaryButton(
+          'Google Calendar',
+          () => open(context, const GoogleCalendarPage()),
+        ),
+        gap,
         Text('Pagos por turno', style: AppTypography.section),
         small,
         _SettingsGroup([

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../data/database.dart';
@@ -10,10 +12,11 @@ final controllerProvider = NotifierProvider<Controller, Agenda>(
 );
 
 class Controller extends Notifier<Agenda> {
-  Controller(this.store, this.initial, this.alerts);
+  Controller(this.store, this.initial, this.alerts, {this.syncCalendar});
   final Agenda initial;
   final Store store;
   final Alerts alerts;
+  final Future<void> Function()? syncCalendar;
   bool _saving = false;
   @override
   Agenda build() => initial;
@@ -33,7 +36,13 @@ class Controller extends Notifier<Agenda> {
           }
         }
       }
-      await alerts.sync(state);
+      try {
+        await alerts.sync(state);
+      } finally {
+        // Google failures never block a local commit or its reminders.
+        final sync = syncCalendar;
+        if (sync != null) unawaited(sync().catchError((Object _) {}));
+      }
     });
     _queue = task.catchError((Object _) {});
     return task;

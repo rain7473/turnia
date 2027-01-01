@@ -1,4 +1,5 @@
 import '../../ui/shared.dart';
+import '../google_calendar/page.dart';
 
 class SetupPage extends ConsumerStatefulWidget {
   final bool first;
@@ -378,10 +379,16 @@ class _SetupPageState extends ConsumerState<SetupPage> {
         field('Anticipación en minutos', lead, (v) => lead = v, numeric: true),
         toggle('Notificaciones de pagos', pay, (v) => setState(() => pay = v)),
       ],
-      if (step == 5)
+      if (step == 5) ...[
         const Empty(
-          'Google Calendar estará disponible en la fase 3C. La conexión será voluntaria. Tu calendario local está disponible ahora.',
+          'La conexión es opcional. Puedes continuar sin cuenta y conectar Google Calendar después desde Ajustes.',
         ),
+        gap,
+        SecondaryButton(
+          'Conectar o configurar Google Calendar',
+          () => open(context, const GoogleCalendarPage()),
+        ),
+      ],
       if (step == 6) ...[
         DataLine(
           'Perfil',

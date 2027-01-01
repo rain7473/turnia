@@ -8,6 +8,7 @@ import 'package:path_provider/path_provider.dart';
 
 import '../../data/database.dart';
 import '../notifications/android.dart';
+import '../google_calendar/service.dart';
 
 const automationChannel = MethodChannel('turnia/automation');
 Future<void> scheduleAutomation() async {
@@ -28,7 +29,11 @@ Future<void> automationBackground() async {
       final next = previous.reconcile(DateTime.now());
       if (!identical(previous, next)) await db!.save(previous, next);
     });
-    await AndroidAlerts().sync(await db.load());
+    try {
+      await AndroidAlerts().sync(await db.load());
+    } finally {
+      await GoogleCalendarSync(db).drain();
+    }
   } finally {
     await db?.close();
     await automationChannel.invokeMethod<void>('finished');

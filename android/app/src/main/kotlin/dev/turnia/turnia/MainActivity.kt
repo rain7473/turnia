@@ -8,12 +8,18 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    private var integrations: IntegrationBridge? = null
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: android.content.Intent?) {
+        if (integrations?.onActivityResult(requestCode, resultCode, data) == true) return
+        super.onActivityResult(requestCode, resultCode, data)
+    }
     companion object { @Volatile var visible = false }
     override fun onNewIntent(intent: android.content.Intent) { super.onNewIntent(intent); setIntent(intent) }
     override fun onResume() { visible = true; super.onResume() }
     override fun onPause() { visible = false; super.onPause() }
     override fun configureFlutterEngine(engine: FlutterEngine) {
         super.configureFlutterEngine(engine)
+        integrations = IntegrationBridge(this, engine.dartExecutor.binaryMessenger, this)
         MethodChannel(engine.dartExecutor.binaryMessenger, "turnia/automation").setMethodCallHandler { call, result ->
             if(call.method=="launchDay"){result.success(intent.getStringExtra("turnia_day"));intent.removeExtra("turnia_day")}
             else if(call.method=="notificationSettings"){
