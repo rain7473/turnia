@@ -33,7 +33,7 @@ class _SetupPageState extends ConsumerState<SetupPage> {
   bool busy = false;
   static const titles = [
     'Perfil personal',
-    'Horario regular',
+    'Horario regular recurrente',
     'Feriados y días libres',
     'Configuración económica',
     'Automatización y avisos',
@@ -296,6 +296,9 @@ class _SetupPageState extends ConsumerState<SetupPage> {
               (v) => setState(() => days[i] = v),
             ),
         ],
+        const Text(
+          'Este horario se repite en todas las semanas desde la fecha indicada. Para organizar solo una semana usa Calendario → Planificar semana.',
+        ),
         const Section('Vista previa semanal'),
         for (var i = 0; i < 7; i++)
           DataLine(
@@ -432,6 +435,7 @@ class _SetupPageState extends ConsumerState<SetupPage> {
       return AtmosphericBackground(
         child: Scaffold(
           body: AppScaffold(
+            standalone: true,
             title: titles[step],
             subtitle: 'Configuración · Paso ${step + 1} de 7',
             children: content,

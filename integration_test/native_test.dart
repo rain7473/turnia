@@ -23,6 +23,8 @@ void main() {
     await alerts.sync(a);
     await updateTurniaWidget(a);
     expect(await HomeWidget.getWidgetData<String>('day'), keyDate(s.day));
+    // Host grants permission to this disposable emulator install.
+    await Future<void>.delayed(const Duration(seconds:5));
     if (await alerts.android.areNotificationsEnabled() != true) {
       throw StateError('Permiso requerido en el emulador de pruebas');
     }

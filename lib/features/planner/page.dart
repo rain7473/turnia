@@ -1,4 +1,5 @@
 import '../../ui/shared.dart';
+import '../automation/page.dart';
 
 class Planner extends ConsumerStatefulWidget {
   final DateTime initial;
@@ -10,8 +11,35 @@ class Planner extends ConsumerStatefulWidget {
 
 class _PlannerState extends ConsumerState<Planner> {
   late DateTime week = monday(widget.initial);
-  late List<PatternDay> days = [...?widget.plan?.days];
+  late List<PatternDay> days = widget.plan != null
+      ? List.of(widget.plan!.days)
+      : [
+          for (var i = 0; i < 7; i++)
+            for (final s in ref.read(controllerProvider).onDay(plus(week, i)))
+              if (s.id.startsWith('regular-')) PatternDay(i, s.kind, s.slot),
+        ];
   late String name = widget.plan?.name ?? '';
+  final drafts = <DateTime, List<PatternDay>>{};
+  final names = <DateTime, String>{};
+  void changeWeek(DateTime value) {
+    drafts[week] = List.of(days);
+    names[week] = name;
+    setState(() {
+      week = monday(value);
+      days = List.of(
+        drafts[week] ??
+            [
+              for (var i = 0; i < 7; i++)
+                for (final s
+                    in ref.read(controllerProvider).onDay(plus(week, i)))
+                  if (s.id.startsWith('regular-'))
+                    PatternDay(i, s.kind, s.slot),
+            ],
+      );
+      name = names[week] ?? '';
+    });
+  }
+
   WeekPlan get draft => WeekPlan(name, days);
   Future<void> saveTemplate() async {
     final text = await showDialog<String>(
@@ -87,16 +115,42 @@ class _PlannerState extends ConsumerState<Planner> {
     }
     if (!mounted) return;
     setState(() => busy = true);
-    final ok = await save(
-      context,
-      ref,
-      (a, c) => a.update(
-        additions,
-        remove: overlaps.map((s) => s.id).toSet(),
-        reason: 'Planificación semanal',
-        confirmed: c,
-      ),
-    );
+    final ok = await save(context, ref, (a, c) {
+      var config = a.automation;
+      for (var i = 0; i < 7; i++) {
+        final d = plus(week, i);
+        if (config.regular(d) != null &&
+            !additions.any((s) => s.day == d && s.kind == Kind.normal)) {
+          config = config.copy(
+            exceptions: [
+              ...config.exceptions.where((e) => e.day != d),
+              WorkException(d, 'skipped', 'Descanso de esta semana'),
+            ],
+          );
+        }
+      }
+      for (final normal in additions.where((s) => s.kind == Kind.normal)) {
+        config = config.copy(
+          exceptions: [
+            ...config.exceptions.where((e) => e.day != normal.day),
+            WorkException(
+              normal.day,
+              'working',
+              'Planificación de esta semana',
+              slot: normal.slot,
+            ),
+          ],
+        );
+      }
+      return a
+          .copy(automation: config)
+          .update(
+            additions,
+            remove: overlaps.map((s) => s.id).toSet(),
+            reason: 'Planificación semanal',
+            confirmed: c,
+          );
+    });
     if (!mounted) return;
     if (ok) {
       toast(context, 'Semana guardada.');
@@ -108,7 +162,7 @@ class _PlannerState extends ConsumerState<Planner> {
 
   Future<void> chooseWeek() async {
     final d = await chooseDate(context, week);
-    if (d != null && mounted) setState(() => week = monday(d));
+    if (d != null && mounted) changeWeek(d);
   }
 
   void copyPrevious(Agenda a) {
@@ -342,9 +396,11 @@ class _PlannerState extends ConsumerState<Planner> {
                 horizontal: AppSpacing.xs,
               ),
               decoration: BoxDecoration(
-                color: selected
-                    ? (normal ? AppColors.normal : AppColors.extra)
-                    : AppColors.off,
+                color: AppColors.fill(
+                  selected
+                      ? (normal ? AppColors.normal : AppColors.extra)
+                      : AppColors.off,
+                ),
                 borderRadius: BorderRadius.circular(AppRadius.cell),
               ),
               child: selected
@@ -459,6 +515,16 @@ class _PlannerState extends ConsumerState<Planner> {
         () => copyPrevious(a),
       ),
       children: [
+        Text(
+          'Los cambios se guardan solo en esta semana. Cada semana tiene su propia selección.',
+          style: AppTypography.caption,
+        ),
+        small,
+        SecondaryButton(
+          'Configurar horario regular recurrente',
+          () => open(context, const SetupPage()),
+        ),
+        gap,
         Panel(
           Row(
             children: [
@@ -467,7 +533,7 @@ class _PlannerState extends ConsumerState<Planner> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      name.isEmpty ? 'Horario habitual' : name,
+                      name.isEmpty ? 'Horarios y plantillas' : name,
                       style: AppTypography.style(13, FontWeight.w600),
                     ),
                     small,
@@ -557,7 +623,7 @@ class _PlannerState extends ConsumerState<Planner> {
               tooltip: 'Semana anterior',
               onPressed: week.year <= 1900 && week.month == 1 && week.day <= 7
                   ? null
-                  : () => setState(() => week = plus(week, -7)),
+                  : () => changeWeek(plus(week, -7)),
               icon: AppIcons.left.draw(size: 18),
             ),
             Expanded(
@@ -570,7 +636,7 @@ class _PlannerState extends ConsumerState<Planner> {
               tooltip: 'Semana siguiente',
               onPressed: plus(week, 7).year > 2200
                   ? null
-                  : () => setState(() => week = plus(week, 7)),
+                  : () => changeWeek(plus(week, 7)),
               icon: AppIcons.right.draw(size: 18),
             ),
           ],

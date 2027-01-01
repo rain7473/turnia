@@ -328,6 +328,7 @@ class _EditorTime extends StatelessWidget {
     }
     final suggested = overnight ? 0 : 1439;
     final end = await showTimePicker(
+      initialEntryMode: TimePickerEntryMode.input,
       context: context,
       initialTime: TimeOfDay(hour: suggested ~/ 60, minute: suggested % 60),
       helpText: overnight ? 'Salida del día siguiente' : 'Salida del mismo día',

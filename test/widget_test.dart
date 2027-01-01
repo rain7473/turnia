@@ -78,6 +78,11 @@ void main() {
     await tap(t, 'Turnos realizados');
     expect(find.text('Sin actividad en este intervalo'), findsOneWidget);
     await tap(t, 'Ajustes');
+    await t.scrollUntilVisible(
+      find.text('Crear copia de seguridad'),
+      250,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Crear copia de seguridad'), findsOneWidget);
     expect(t.takeException(), isNull);
   });

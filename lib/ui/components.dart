@@ -8,7 +8,7 @@ class AppScaffold extends StatelessWidget {
   final String title;
   final String? subtitle;
   final Widget? action, footer;
-  final bool back;
+  final bool back, standalone;
   final int? navIndex;
   final VoidCallback? onTitleTap;
   final List<Widget> children;
@@ -20,6 +20,7 @@ class AppScaffold extends StatelessWidget {
     this.action,
     this.footer,
     this.back = false,
+    this.standalone = false,
     this.navIndex,
     this.onTitleTap,
     this.controller,
@@ -69,7 +70,7 @@ class AppScaffold extends StatelessWidget {
       ],
     );
     final body = SafeArea(
-      bottom: back && navIndex == null,
+      bottom: (back && navIndex == null) || standalone,
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 620),

@@ -327,6 +327,7 @@ class SlotEditor extends StatelessWidget {
         child: InkWell(
           onTap: () async {
             final t = await showTimePicker(
+              initialEntryMode: TimePickerEntryMode.input,
               context: context,
               initialTime: TimeOfDay(hour: n ~/ 60, minute: n % 60),
               helpText: first ? 'Hora de entrada' : 'Hora de salida',

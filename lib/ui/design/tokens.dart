@@ -223,7 +223,8 @@ abstract final class AppMotion {
 }
 
 abstract final class AppTheme {
-  static ThemeData get dark => ThemeData.dark(useMaterial3: true).copyWith(
+  static ThemeData get dark => light.copyWith(
+    brightness: Brightness.dark,
     scaffoldBackgroundColor: Colors.transparent,
     filledButtonTheme: light.filledButtonTheme,
     outlinedButtonTheme: OutlinedButtonThemeData(
@@ -239,9 +240,32 @@ abstract final class AppTheme {
     inputDecorationTheme: light.inputDecorationTheme.copyWith(
       fillColor: const Color(0xb32b3451),
     ),
-    textTheme: ThemeData.dark().textTheme.apply(fontFamily: 'Inter'),
+    textTheme: light.textTheme.apply(
+      bodyColor: const Color(0xfff0efff),
+      displayColor: const Color(0xfff0efff),
+    ),
+    dialogTheme: light.dialogTheme.copyWith(
+      backgroundColor: const Color(0xff242d46),
+    ),
+    bottomSheetTheme: light.bottomSheetTheme.copyWith(
+      backgroundColor: const Color(0xff242d46),
+    ),
+    switchTheme: light.switchTheme,
+    timePickerTheme: const TimePickerThemeData(
+      backgroundColor: Color(0xff242d46),
+    ),
   );
-  static ThemeData get light => ThemeData(
+  static ThemeData get light {
+    final previous = AppColors.dark;
+    AppColors.dark = false;
+    try {
+      return _light;
+    } finally {
+      AppColors.dark = previous;
+    }
+  }
+
+  static ThemeData get _light => ThemeData(
     useMaterial3: true,
     fontFamily: 'Inter',
     scaffoldBackgroundColor: Colors.transparent,

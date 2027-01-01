@@ -39,7 +39,10 @@ void main() {
       await tap(t, 'Continuar');
       await tap(t, 'Completar después');
       await tap(t, 'Continuar');
-      expect(find.textContaining('fase 3C'), findsOneWidget);
+      expect(
+        find.text('Conectar o configurar Google Calendar'),
+        findsOneWidget,
+      );
       await tap(t, 'Continuar');
       await tap(t, 'Anterior');
       await tap(t, 'Continuar');

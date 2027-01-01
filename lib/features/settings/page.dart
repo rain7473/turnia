@@ -215,6 +215,7 @@ class SettingsPage extends ConsumerWidget {
             child: Text('Crear copia de seguridad', style: _itemStyle),
           ),
         ]),
+        const SizedBox(height: AppSpacing.xl),
         Panel(
           ListTile(
             contentPadding: EdgeInsets.zero,

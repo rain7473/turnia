@@ -92,6 +92,11 @@ void main() {
       await tap(t, 'Semana');
       await tap(t, 'Turnos');
       await tap(t, 'Calendario');
+      await t.scrollUntilVisible(
+        find.text('Planificar semana'),
+        250,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('Planificar semana'), findsOneWidget);
     },
   );

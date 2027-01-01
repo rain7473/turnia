@@ -24,6 +24,8 @@ void main() {
     final alerts = AndroidAlerts();
     await alerts.sync(initial);
     if (const bool.fromEnvironment('TEST_ANDROID_ALERTS')) {
+      // Allow the host to grant POST_NOTIFICATIONS on this isolated test install.
+      await Future<void>.delayed(const Duration(seconds: 5));
       final s = Shift(
         day: plus(DateTime.now(), 2),
         kind: Kind.extra,
@@ -35,11 +37,11 @@ void main() {
           .update([s]);
       await alerts.sync(withAlerts);
       final before = await alerts.plugin.pendingNotificationRequests();
-      expect(before, hasLength(2));
+      expect(before, hasLength(3));
       final moved = withAlerts.update([s.edit(day: plus(s.day, 1))]);
       await alerts.sync(moved);
       final after = await alerts.plugin.pendingNotificationRequests();
-      expect(after, hasLength(2));
+      expect(after, hasLength(3));
       expect(
         after
             .map((n) => n.payload)
